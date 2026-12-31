@@ -705,10 +705,28 @@ const CATS={
 const catOf=(k,id)=>CATS[k].find(c=>c[0]===id)||CATS[k][CATS[k].length-1];
 const LUI={kind:'out',cat:'food',month:today().slice(0,7)};
 function monthTx(m){return (S.ledger||[]).filter(t=>(t.date||'').slice(0,7)===m);}
+function ledgerAuto(m,c){
+ const mode=S.ledgerMode||'spend',cur=today().slice(0,7);
+ const first=(S.ledger||[]).map(t=>(t.date||'').slice(0,7)).filter(Boolean).sort()[0]||cur;
+ if(mode==='manual'||m>cur||m<first)return {mode,auto:0};
+ const B=S.budget;
+ if(mode==='spend')return {mode,auto:(+B.living||0)+(+B.personal||0)+(+B.other||0)};
+ const hasSal=monthTx(m).some(t=>t.kind==='in'&&t.cat==='salary');
+ return {mode,auto:hasSal?0:(S.loan.status==='received'?c.netAfter:(+S.income.net||0))};
+}
+function planFixed(tx,c){
+ const B=S.budget,sum=k=>tx.filter(t=>t.kind==='out'&&t.cat===k).reduce((a,t)=>a+(+t.amount||0),0);
+ const rows=[['carpay','🚗 ผ่อนรถ',B.car],['ins','🛡️ ประกัน',B.ins],['tutor','📚 เรียนพิเศษลูก',B.tutor],['ai','🤖 ค่า AI',B.ai],['mom','💛 คืนแม่',c.momPay],['saving','🐷 ออม',B.save],['debt','💳 โป๊ะหนี้',Math.max(0,c.prepay)]].filter(r=>+r[2]>0);
+ if(!rows.length)return '';
+ return `<div style="margin-top:14px"><b class="disp" style="font-size:14.5px">✅ จ่ายตามแผน (ไม่หักจากเงินใช้จ่าย)</b>${rows.map(([k,l,b])=>{const v=sum(k),ok=v>=b-0.5;return `<div class="row" style="justify-content:space-between;font-size:13.5px;padding:4px 0;border-bottom:1px dashed var(--line)"><span>${ok?'✅':'⬜'} ${l}</span><span class="${ok?'ok':'mute'}">${fmt(v)} / ${fmt(b)}</span></div>`;}).join('')}<div class="mute" style="font-size:12px;margin-top:4px">จดในหมวดเดียวกันเมื่อจ่ายแล้ว เพื่อติ๊กว่าจ่ายครบ</div></div>`;
+}
 function vLedger(c){
  const m=LUI.month,tx=monthTx(m).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- const inc=tx.filter(t=>t.kind==='in').reduce((a,t)=>a+(+t.amount||0),0),out=tx.filter(t=>t.kind==='out').reduce((a,t)=>a+(+t.amount||0),0);
- const byCat={};tx.filter(t=>t.kind==='out').forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+(+t.amount||0));
+ const L=ledgerAuto(m,c),mode=L.mode;
+ const counted=t=>t.kind==='out'&&(mode!=='spend'||['living','personal','other'].includes(catOf('out',t.cat)[4]));
+ const manInc=tx.filter(t=>t.kind==='in'&&!(L.auto&&t.cat==='salary')).reduce((a,t)=>a+(+t.amount||0),0);
+ const inc=L.auto+manInc,out=tx.filter(counted).reduce((a,t)=>a+(+t.amount||0),0);
+ const byCat={};tx.filter(counted).forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+(+t.amount||0));
  const cols=['#ff7eb0','#8fb4ff','#ffb36b','#7fdcc0','#b9a7ff','#ffd36b','#ff9b9b','#9ad0ff','#c6e98a','#f3a6ff','#c9c4d8'];
  let acc=0;const seg=CATS.out.map((cc,i)=>{const v=byCat[cc[0]]||0;if(!v||!out)return '';const a=acc/out*360,b=(acc+v)/out*360;acc+=v;return `${cols[i]} ${a}deg ${b}deg`;}).filter(Boolean).join(',');
  const grp={living:0,personal:0};tx.filter(t=>t.kind==='out').forEach(t=>{const g=catOf('out',t.cat)[4];if(g in grp)grp[g]+=(+t.amount||0);});
@@ -723,15 +741,19 @@ function vLedger(c){
   <button class="btn grad" data-act="txAdd">+ บันทึก${LUI.kind==='in'?'รายรับ':'รายจ่าย'}</button></div>
  </div>
  <div class="card"><h2><span class="ic2">${IC.chart}</span>สรุปเดือน<span class="sp"></span><input type="month" id="lMonth" value="${m}" style="max-width:160px"></h2>
-  <div class="kpis" style="grid-template-columns:1fr 1fr 1fr">${kpi('รายรับ',fmt(inc),'','ok')}${kpi('รายจ่าย',fmt(out),'','bad')}${kpi('คงเหลือ',fmt(inc-out),'',inc-out<0?'bad':'ok')}</div>
+  <div class="kpis" style="grid-template-columns:1fr 1fr 1fr">${kpi(mode==='spend'?'เงินที่ใช้ได้':'รายรับ',fmt(inc),L.auto?'รวมจากแผน '+fmt(L.auto):'','ok')}${kpi('ใช้ไป',fmt(out),'','bad')}${kpi(mode==='spend'?'เหลือใช้ได้อีก':'คงเหลือ',fmt(inc-out),'',inc-out<0?'bad':'ok')}</div>
+  <div class="seg" style="margin-top:10px">${[['spend','เงินใช้จ่ายจากแผน'],['all','เงินเข้าบัญชีทั้งหมด'],['manual','จดเอง']].map(([k,t])=>`<button class="${mode===k?'on':''}" data-act="ledMode" data-k="${k}">${t}</button>`).join('')}</div>
+  <div class="note" style="margin-top:8px">${mode==='spend'?`💼 รายรับอัตโนมัติ = ค่าครองชีพ ${fmt(S.budget.living)} + ใช้ส่วนตัว ${fmt(S.budget.personal)}${+S.budget.other?' + อื่น ๆ '+fmt(S.budget.other):''} จากแท็บ "แบ่งเงินรายเดือน" · นับเฉพาะรายจ่ายหมวดใช้จ่าย (อาหาร เดินทาง บ้าน สุขภาพ ช้อปปิ้ง สังสรรค์ อื่น ๆ) · <b>เหลือเท่าไหร่ ใช้ได้เท่านั้น</b>${manInc?'<br>✨ รายได้พิเศษ '+fmt(manInc)+' รวมไว้แล้ว · ตำรา: แบ่งไปโป๊ะหนี้/ออมอย่างน้อยครึ่งหนึ่ง':''}`:mode==='all'?`💼 รายรับอัตโนมัติ = เงินเข้าบัญชี ${fmt(L.auto)} (${S.loan.status==='received'?'หลังกู้':'ตามสลิปตอนนี้'}) · ถ้าจด "เงินเดือน" เอง ระบบจะใช้ยอดที่จดแทน · นับรายจ่ายทุกหมวด`:'✍️ จดรายรับเองทั้งหมด'}</div>
   <div class="row" style="margin-top:14px;gap:16px;align-items:center;flex-wrap:nowrap">
    <div class="donut" style="background:${seg?`conic-gradient(${seg})`:'var(--chip)'}"><span><div>รายจ่าย<b>${fmt(out)}</b></div></span></div>
    <div style="flex:1;min-width:0">${CATS.out.map((cc,i)=>byCat[cc[0]]?`<div class="cat"><div class="dot" style="background:${cc[3]}">${cc[2]}</div><div style="font-size:13.5px">${cc[1]}<div class="bar" style="height:6px;margin-top:3px"><i style="width:${byCat[cc[0]]/out*100}%;background:${cols[i]}"></i></div></div><b style="font-size:13.5px">${fmt(byCat[cc[0]])}</b></div>`:'').join('')||'<div class="mute">ยังไม่มีรายจ่ายเดือนนี้</div>'}</div>
   </div>
+  ${mode==='spend'?planFixed(tx,c):''}
   ${bars.map(([k,l,bud])=>{const used=grp[k],p=bud?used/bud*100:0;return `<div style="margin-top:12px;font-size:13.5px"><div class="row" style="justify-content:space-between"><span>${l}</span><span class="${p>100?'bad':''}">${fmt(used)} / ${fmt(bud)}</span></div><div class="bar ${p>100?'bad':p>85?'':'ok'}" style="margin-top:4px"><i style="width:${Math.min(100,p)}%"></i></div></div>`;}).join('')}
   <div class="note ${grp.personal>(+B.personal||0)?'w':''}">${grp.personal>(+B.personal||0)?'⚠️ ใช้ส่วนตัวเกินงบแล้ว เดือนนี้ชะลอการซื้อของที่ "อยากได้"':'💡 ตำรา: จดทุกบาททำให้เห็นรูรั่ว · งบมาจากแท็บ "แบ่งเงินรายเดือน"'}</div>
  </div>
  <div class="card full"><h2><span class="ic2">${IC.book}</span>รายการเดือน ${esc(fmtYM(ymOf(m)))} <span class="badge">${tx.length} รายการ</span></h2>
+  ${L.auto?`<div class="tx"><div class="dot" style="background:#e6f8f1">💼</div><div><div>${mode==='spend'?'งบใช้จ่ายจากแผนแบ่งเงิน':'เงินเข้าบัญชี'} <span class="badge b-ok">อัตโนมัติ</span></div><div class="mute" style="font-size:12.5px">แก้ยอดได้ที่แท็บ "แบ่งเงินรายเดือน"</div></div><b class="ok">+${fmt(L.auto)}</b><span></span></div>`:''}
   ${tx.map(t=>{const cc=catOf(t.kind,t.cat);return `<div class="tx"><div class="dot" style="background:${cc[3]}">${cc[2]}</div><div><div>${esc(cc[1])}${t.note?` · <span class="mute">${esc(t.note)}</span>`:''}</div><div class="mute" style="font-size:12.5px">${fmtDate(t.date)}</div></div><b class="${t.kind==='in'?'ok':'bad'}">${t.kind==='in'?'+':'−'}${fmt(t.amount)}</b><button class="btn sm danger" data-act="txDel" data-id="${t.id}">ลบ</button></div>`;}).join('')||'<div class="mute">ยังไม่มีรายการ · เริ่มจดจากการ์ดด้านบนได้เลย</div>'}
  </div></div>`;
 }
@@ -1020,6 +1042,7 @@ document.addEventListener('click',e=>{
   case 'addOk':{const n=val('aName').trim();if(!n){toast('ใส่ชื่อหนี้');return;}S.debts.unshift(D(n,val('aType'),+val('aBal')||0,+val('aRate')||0,+val('aPay')||0));UI.add=false;break;}
   case 'logAdd':{const amt=+val('lAmt');if(!(amt>0)){toast('ใส่จำนวนเงิน');return;}S.log.push({id:uid(),type:val('lType'),amount:amt,date:val('lDate')||today(),note:val('lNote')});toast('บันทึกแล้ว');break;}
   case 'logDel':{const l=S.log.find(x=>x.id===id);if(l&&l.type==='pay'){const dd=debtById(l.debtId);S.log=S.log.filter(x=>x.id!==id);if(dd&&dd.status==='closed'&&!(+dd.closed.amount)&&balOf(dd)>0.5){dd.status='open';dd.closed=null;}}else S.log=S.log.filter(x=>x.id!==id);break;}
+  case 'ledMode':S.ledgerMode=b.dataset.k;break;
   case 'lkind':LUI.kind=b.dataset.k;LUI.cat=CATS[LUI.kind][0][0];break;
   case 'lcat':LUI.cat=b.dataset.k;break;
   case 'txAdd':{const amt=+val('tAmt');if(!(amt>0)){toast('ใส่จำนวนเงิน');return;}S.ledger=S.ledger||[];const dt=val('tDate')||today();S.ledger.push({id:uid(),kind:LUI.kind,cat:LUI.cat,amount:amt,date:dt,note:val('tNote')});LUI.month=dt.slice(0,7);toast('บันทึกแล้ว ✨');break;}
