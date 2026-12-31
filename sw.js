@@ -1,5 +1,5 @@
 // เก็บหน้าเว็บไว้ในเครื่องให้เปิดได้แม้ไม่มีเน็ต (ไม่เก็บหรือส่งข้อมูลการเงิน)
-const C='pnj-v3',F=['./','index.html','manifest.webmanifest','apple-touch-icon.png','favicon.png','icon-180.png','icon-192.png','icon-512.png'];
+const C='pnj-v4',F=['./','index.html','manifest.webmanifest','apple-touch-icon.png','favicon.png','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
