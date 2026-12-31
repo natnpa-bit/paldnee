@@ -2,16 +2,16 @@
 <html lang="th">
 <head>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
-<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" href="favicon.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ปลดหนี้">
+<meta name="apple-mobile-web-app-title" content="Happy Balance">
 <meta name="theme-color" content="#ff7eb0">
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ปลดหนี้ใจเบา</title>
+<title>Happy Balance · สมดุลการเงิน สมดุลชีวิต</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap">
 <style>
@@ -157,7 +157,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 <body>
 <header>
  <div class="hd">
-  <div class="logo"><div class="lg" id="logoIc"></div><h1>ปลดหนี้<span class="gt">ใจเบา</span><small>ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น · ไม่ส่งออกไปที่ใด</small></h1></div>
+  <div class="logo"><img src="icon-192.png?v=3" alt="" width="42" height="42" style="border-radius:12px;box-shadow:0 6px 16px rgba(255,79,154,.3);flex:none"><h1>Happy <span class="gt">Balance</span><small>สมดุลการเงิน สมดุลชีวิต · ข้อมูลอยู่ในเครื่องนี้เท่านั้น</small></h1></div>
   <button class="btn sm" data-act="theme" title="สลับโหมดมืด">🌙</button>
   <button class="btn sm" data-act="export">⬇︎ สำรองข้อมูล</button>
   <button class="btn sm" data-act="import">⬆︎ นำเข้า</button>
@@ -316,7 +316,6 @@ function renderInner(){
  document.body.classList.toggle('dark',S.theme==='dark');
  document.getElementById('tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab ${S.tab===k?'on':''}" data-act="tab" data-k="${k}">${IC[TABICON[k]]}${t}</button>`).join('');
  const c=calc();
- const lg=document.getElementById('logoIc');if(lg&&!lg.innerHTML)lg.innerHTML='<span style="width:26px;height:26px;display:grid">'+IC.piggy.replace('#ffaccb','#fff').replace(/#ff86b5/g,'#ffe0ec')+'</span>';
  const v={overview:vOverview,advisor:vAdvisor,ledger:vLedger,loan:vLoan,debts:vDebts,month:vMonth,payoff:vPayoff,reserve:vReserve,steps:vSteps}[S.tab]||vOverview;
  document.getElementById('app').innerHTML=storeBanner()+v(c)+storeFooter();
 }
@@ -357,11 +356,11 @@ function vOverview(c){
   {ok:c.prepay>=0,t:'ไม่ต้องกู้หรือดึงเงินสำรองมาจ่ายค่างวด (เงินเหลือ '+fmt(c.prepay)+')'}
  ];
  const nextSteps=STEPS.flatMap(g=>g.items.map((t,i)=>({k:g.k+i,t,g:g.h}))).filter(x=>!S.steps[x.k]).slice(0,4);
- return `<div class="hero"><div><div class="eyebrow">${ic('heart',16)} แผนปลดหนี้ด้วยเงินกู้สหกรณ์</div>
-  <h2>ปลดหนี้<br><span class="gt">ให้ใจเบา</span> <span class="out">ทีละก้าว</span></h2>
+ return `<div class="hero"><div><div class="eyebrow">${ic('heart',16)} Happy Balance · สมดุลการเงิน สมดุลชีวิต</div>
+  <h2>สมดุล<span class="gt">การเงิน</span><br><span class="out">สมดุลชีวิต</span></h2>
   <p>${(()=>{const q=dailyCalc();return `<span class="badge ${q.remainToday<0?'b-bad':'b-ok'}" style="font-size:13px">วันนี้ใช้ได้อีก ${fmt(q.remainToday)} บาท</span><br>`;})()}เหลือหนี้นอก <b>${fmt(remAll)}</b> บาท · ปิดแล้ว ${closed.length} จาก ${S.debts.length} รายการ · เงินโปะ/เดือน หลังกู้ <b>${fmt(c.prepay)}</b></p>
   <div class="chips">${[['advisor','chat','อยากซื้อของ ปรึกษาก่อน'],['payoff','chart','แผนโป๊ะหนี้'],['ledger','book','จดรายรับรายจ่าย'],['debts','card','ปิดหนี้'],['reserve','piggy','เงินสำรอง']].map(([k,i,t])=>`<button class="chipb" data-act="tab" data-k="${k}">${IC[i]}${t}</button>`).join('')}</div></div>
-  <div class="art">${HERO}<button class="go" data-act="tab" data-k="advisor">ปรึกษา<br>ก่อนใช้เงิน ↗</button></div></div>
+  <div class="art"><img src="icon-512.png?v=3" alt="Happy Balance" style="width:86%;height:auto;border-radius:22%;box-shadow:0 14px 34px rgba(255,79,154,.28)"><button class="go" data-act="tab" data-k="advisor">ปรึกษา<br>ก่อนใช้เงิน ↗</button></div></div>
  <div class="kpis">
   ${kpi(ic('card')+'หนี้นอกคงเหลือ',fmt(remAll),`ปิดแล้ว ${closed.length} / ${S.debts.length} รายการ`)}
   ${kpi(ic('bank')+'เงินกู้ที่ได้รับจริง',fmt(c.netRecv),`กู้ ${fmt(c.amt)} · หักกลบสหกรณ์เดิม ${fmt(c.nettedBal)}`)}
