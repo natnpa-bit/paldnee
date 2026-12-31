@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ปลดหนี้">
+<meta name="theme-color" content="#ff7eb0">
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปลดหนี้ใจเบา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f6f4fb;--card:#ffffff;--ink:#17123a;--mute:#7a7693;--line:#ece8f6;--pri:#3d7bfd;--pri2:#eaf1ff;--pink:#ff4f9a;--peach:#ff9b6a;--lav:#b9a7ff;--ok:#16a37a;--ok2:#e6f8f1;--bad:#e5484d;--bad2:#ffeef0;--warn:#d97706;--warn2:#fff5e6;--chip:#f3f0fa;--sh:0 10px 30px rgba(84,62,160,.08),0 2px 6px rgba(84,62,160,.05);--grad:linear-gradient(90deg,#ff4f9a,#ff9b6a)}
+.dark{--bg:#120f24;--card:#1c1833;--ink:#f1eefc;--mute:#a39fbe;--line:#2d2850;--pri:#7aa2ff;--pri2:#24305a;--ok:#4fd8a8;--ok2:#12322a;--bad:#ff7b80;--bad2:#3b1a22;--warn:#ffb648;--warn2:#3a2a10;--chip:#26213f;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font-family:'IBM Plex Sans Thai',Loma,system-ui,sans-serif;font-size:15px;line-height:1.55}
+body{background:var(--bg);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(420px 320px at 8% 8%,rgba(255,120,180,.28),transparent 70%),
+ radial-gradient(460px 360px at 95% 12%,rgba(150,190,255,.32),transparent 70%),
+ radial-gradient(520px 420px at 80% 85%,rgba(255,170,130,.22),transparent 70%),
+ radial-gradient(420px 380px at 10% 90%,rgba(185,167,255,.25),transparent 70%)}
+.dark:before{opacity:.35}
+h1,h2,h3,.kpi .v,.hero h2,.tab,.btn,.nm,.disp{font-family:'Mitr','IBM Plex Sans Thai',sans-serif;font-weight:500}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.dark header{background:rgba(28,24,51,.8)}
+.hd{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;flex:1;min-width:210px}
+.logo .lg{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 16px rgba(255,79,154,.35)}
+.logo h1{font-size:18px;margin:0;line-height:1.2}
+.logo h1 small{display:block;font-family:'IBM Plex Sans Thai',sans-serif;font-weight:400;color:var(--mute);font-size:11.5px}
+.tabs{max-width:1120px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:2px 14px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid var(--line);background:var(--card);padding:6px 13px 6px 9px;border-radius:999px;white-space:nowrap;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:6px;font-weight:400}
+.tab svg{width:20px;height:20px}
+.tab.on{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(61,123,253,.35)}
+main{max-width:1120px;margin:0 auto;padding:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh)}
+.card h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+.card h2 .sp{flex:1}
+.card h2 .ic2{width:34px;height:34px;border-radius:11px;background:var(--chip);display:grid;place-items:center;flex:none}
+.card h2 .ic2 svg{width:24px;height:24px}
+.eyebrow{font-size:12.5px;color:var(--pri);display:flex;gap:6px;align-items:center;margin-bottom:2px}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.full{grid-column:1/-1}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:center;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px 24px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero h2{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:4px 0 10px}
+.hero h2 .out{-webkit-text-stroke:1.5px var(--pink);color:transparent}
+.hero p{color:var(--mute);margin:0 0 12px}
+.hero .art{position:relative;aspect-ratio:1.1;border-radius:26px;background:linear-gradient(150deg,#c9f1ea,#ffe1ec 55%,#ffd9c7);display:grid;place-items:center;overflow:hidden}
+.hero .art svg{width:86%;height:auto}
+.hero .go{position:absolute;right:10px;top:10px;width:78px;height:78px;border-radius:50%;background:var(--grad);color:#fff;font-size:12px;display:grid;place-items:center;text-align:center;line-height:1.2;box-shadow:0 8px 20px rgba(255,79,154,.4);cursor:pointer;border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipb{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.chipb.on,.chipb:hover{background:var(--pri);border-color:var(--pri);color:#fff}
+.chipb svg{width:18px;height:18px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 15px;box-shadow:var(--sh);position:relative}
+.kpi .l{font-size:12.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.kpi .l svg{width:20px;height:20px;flex:none}
+.kpi .v{font-size:22px;margin-top:3px}
+.kpi .s{font-size:12px;color:var(--mute)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mute{color:var(--mute)}
+.btn{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:400}
+.btn:hover{border-color:var(--pri)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 14px rgba(61,123,253,.3)}
+.btn.grad{background:var(--grad);border:0;color:#fff;box-shadow:0 6px 14px rgba(255,79,154,.3)}
+.btn.okb{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:3px 11px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fld{display:grid;grid-template-columns:1fr 150px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.fld:last-child{border-bottom:0}
+.fld label{font-size:14px}
+.fld label small{display:block;color:var(--mute);font-size:12px}
+input[type=number],input[type=text],input[type=date],input[type=month],select{width:100%;padding:7px 11px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+input:focus,select:focus{outline:2px solid var(--pri2);border-color:var(--pri)}
+input[type=number]{text-align:right}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--pri);vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12.5px;color:var(--mute);font-weight:500}
+td.r,th.r{text-align:right}
+tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;background:var(--chip);white-space:nowrap}
+.b-ok{background:var(--ok2);color:var(--ok)}.b-bad{background:var(--bad2);color:var(--bad)}.b-warn{background:var(--warn2);color:var(--warn)}.b-pri{background:var(--pri2);color:var(--pri)}
+.note{background:var(--pri2);border-radius:14px;padding:10px 13px;font-size:13.5px;margin-top:10px}
+.note.w{background:var(--warn2)}.note.b{background:var(--bad2)}.note.g{background:var(--ok2)}
+.debt{border:1px solid var(--line);border-radius:18px;padding:13px;margin-bottom:10px;background:var(--card)}
+.debt .top{display:flex;gap:10px;align-items:flex-start}
+.debt .ord{width:32px;height:32px;border-radius:11px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:600;flex:none;font-family:'Mitr',sans-serif}
+.debt .nm{font-size:15.5px}
+.debt .meta{font-size:13px;color:var(--mute)}
+.debt .amt{margin-left:auto;text-align:right}
+.debt .amt b{font-size:17px;font-family:'Mitr',sans-serif;font-weight:500}
+.debt .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.debt.closed{background:var(--ok2);border-color:transparent}
+.debt.closed .ord{background:var(--ok)}
+.inl{margin-top:10px;padding:12px;border-radius:14px;background:var(--bg);display:grid;gap:8px}
+.inl .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+.ticks label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.bar{height:12px;background:var(--chip);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--grad);border-radius:999px}
+.bar.ok>i{background:var(--ok)}.bar.bad>i{background:var(--bad)}
+.seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:5px 12px;border-radius:999px;cursor:pointer;font-size:13.5px}
+.seg button.on{background:var(--card);box-shadow:var(--sh);color:var(--pri);font-weight:600}
+.steps h3{font-size:15px;margin:14px 0 4px}
+.steps label{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer;font-size:14px}
+.steps label.dn span{color:var(--mute);text-decoration:line-through}
+.flow{display:grid;gap:4px}
+.flow .it{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:14px}
+.flow .it.sum{border-top:2px solid var(--line);font-weight:700;padding-top:7px}
+.mile{display:grid;grid-template-columns:110px 1fr;gap:5px 10px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#17123a;color:#fff;padding:9px 18px;border-radius:999px;font-size:14px;z-index:50;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.hide{display:none!important}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}
+.chk .ic{flex:none;width:22px;text-align:center}
+.verdict{border-radius:20px;padding:16px;margin-top:12px;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.verdict .vi{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:32px;background:#fff8}
+.verdict h3{margin:0 0 4px;font-size:19px}
+.verdict ul{margin:6px 0 0;padding-left:18px}.verdict li{margin:3px 0;font-size:14px}
+.v0{background:linear-gradient(135deg,#e3faf1,#eaf6ff)}.v1{background:linear-gradient(135deg,#fff4df,#ffe9f1)}.v2{background:linear-gradient(135deg,#ffe8ec,#f1e9ff)}
+.dark .v0,.dark .v1,.dark .v2{background:var(--chip)}
+.water{display:grid;gap:8px;margin-top:12px}
+.water .w{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--bg)}
+.water .w .n{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--card)}
+.water .w .n svg{width:26px;height:26px}
+.water .w b{font-family:'Mitr',sans-serif;font-weight:500}
+.donut{width:150px;height:150px;border-radius:50%;flex:none;position:relative}
+.donut:after{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--card)}
+.donut span{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center;font-size:12px;color:var(--mute);line-height:1.3}
+.donut span b{display:block;color:var(--ink);font-family:'Mitr',sans-serif;font-weight:500;font-size:17px}
+.cat{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:6px 0}
+.cat .dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.tx{display:grid;grid-template-columns:36px 1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.tx .dot{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.catpick{display:flex;flex-wrap:wrap;gap:6px}
+.catpick button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:5px 10px;font-size:13px;cursor:pointer}
+.catpick button.on{border-color:var(--pri);background:var(--pri2);color:var(--pri);font-weight:600}
+.wish{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:18px}.hero .art{max-width:360px;margin:0 auto;width:100%}}
+@media (max-width:560px){.fld{grid-template-columns:1fr 125px}.kpi .v{font-size:19px}main{padding:12px}.card{padding:15px}.logo h1{font-size:16px}.verdict{grid-template-columns:48px 1fr}.verdict .vi{width:48px;height:48px;font-size:24px}}
+@media print{header .btn,.tabs,.acts,.no-print{display:none!important}body:before{display:none}body{background:#fff}.card,.kpi{box-shadow:none}}
+</style>
+
+</head>
+<body>
+<header>
+ <div class="hd">
+  <div class="logo"><div class="lg" id="logoIc"></div><h1>ปลดหนี้<span class="gt">ใจเบา</span><small>ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น · ไม่ส่งออกไปที่ใด</small></h1></div>
+  <button class="btn sm" data-act="theme" title="สลับโหมดมืด">🌙</button>
+  <button class="btn sm" data-act="export">⬇︎ สำรองข้อมูล</button>
+  <button class="btn sm" data-act="import">⬆︎ นำเข้า</button>
+  <button class="btn sm" data-act="print">🖨 พิมพ์</button>
+  <input type="file" id="fileIn" accept=".json,application/json" class="hide">
+ </div>
+ <nav class="tabs" id="tabs"></nav>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+/* ===== ข้อมูลเริ่มต้น ===== */
+const KEY='debtplan.manage.v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function D(name,type,bal,rate,pay){return {id:uid(),name,type,bal,rate,pay,useLoan:true,status:'open',closed:null};}
+function defaults(){
+ // เวอร์ชันเว็บ: ไม่มีข้อมูลส่วนตัว · กด "นำเข้า" เพื่อใส่ข้อมูลของคุณจากไฟล์ .json
+ return {v:1,tab:'overview',theme:'light',
+  income:{gross:0,net:0,house:0},
+  loan:{amount:0,rate:4.5,months:240,method:'level',sharesNow:0,sharePct:10,fees:0,insUpfront:0,insMonthly:0,gBasis:'full',gHave:0,status:'plan',start:today().slice(0,7),gNames:['','','','']},
+  coop:[],
+  sharesMonthly:0,
+  debts:[],
+  budget:{car:0,living:0,personal:0,ins:0,ai:0,tutor:0,save:0,saveAfterMom:0,mom:0,other:0},
+  car:{left:0},
+  reserve:{start:0,months:6,min:20000},
+  daily:{bills:0,travel:0,override:0,mode:'fixed'},
+  plan:{extra:[],hist:[],coopBase:null,coopBaseTs:0,houseBal:0,houseRate:4,houseTax:true,taxRate:15,carFlat:4,carTerm:84,carQuote:0,mode:'auto',raise:0,raiseGross:0,raiseShare:50,moveSave:true},
+  log:[],steps:{},ledger:[],wish:[]};
+}
+function bookSort(arr){
+ // ตามตำรา: ดอกเบี้ยสูงก่อน ถ้าเท่ากันยอดน้อยก่อน · หนี้ครอบครัว (ไม่มีดอกเบี้ย) ไว้ท้ายสุด
+ arr.sort((a,b)=>{const fa=a.type==='ครอบครัว'?1:0,fb=b.type==='ครอบครัว'?1:0;if(fa!==fb)return fa-fb;if(b.rate!==a.rate)return b.rate-a.rate;return a.bal-b.bal;});
+}
+/* ===== เก็บข้อมูล ===== */
+let S;
+function migrate(){ // ครั้งเดียว: ใส่ค่าประกัน ค่า AI ค่าเรียนพิเศษลูก และเงินเดือนขึ้นตามที่แจ้ง
+ const B=S.budget;if(B.ins===undefined){Object.assign(B,{ins:0,ai:0,tutor:0,saveAfterMom:B.save});}
+ if(B.saveAfterMom===undefined)B.saveAfterMom=B.save;
+}
+const STORE={from:'new',ok:true,dismiss:false};
+function storageTest(){try{localStorage.setItem(KEY+'.t','1');const ok=localStorage.getItem(KEY+'.t')==='1';localStorage.removeItem(KEY+'.t');return ok;}catch(e){return false;}}
+function load(){STORE.ok=storageTest();try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&o.v===1){S=Object.assign(defaults(),o);S.plan=Object.assign(defaults().plan,o.plan||{});migrate();STORE.from='saved';return;}}}catch(e){STORE.from='error';}S=defaults();
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}}
+function save(){try{S.savedAt=Date.now();localStorage.setItem(KEY,JSON.stringify(S));STORE.ok=true;STORE.dismiss=true;}catch(e){STORE.ok=false;toast('บันทึกในเบราว์เซอร์ไม่ได้ (พื้นที่เต็มหรือถูกปิดกั้น)');}}
+/* ===== ตัวช่วย ===== */
+const fmt=n=>(Math.round(+n||0)).toLocaleString('th-TH');
+const fmt2=n=>(+n||0).toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionDigits:2});
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const ymOf=s=>{const [y,m]=String(s||'2027-02').split('-').map(Number);return y*12+(m-1);};
+const fmtYM=ym=>TM[((ym%12)+12)%12]+' '+(Math.floor(ym/12)+543);
+const fmtDate=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return d+' '+TM[m-1]+' '+(y+543);};
+function pmt(rate,n,p){const r=rate/1200;if(!r)return p/n;return p*r/(1-Math.pow(1+r,-n));}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('on'),2200);}
+function getP(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],S);}
+function setP(path,val){const ks=path.split('.');let o=S;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val;}
+const debtById=id=>S.debts.find(d=>d.id===id);
+function paidOf(id){return S.log.filter(l=>l.type==='pay'&&l.debtId===id).reduce((a,l)=>a+(+l.amount||0),0);}
+function balOf(d){return Math.max(0,(+d.bal||0)-paidOf(d.id));}
+/* ===== คำนวณ ===== */
+function fixedBills(){const B=S.budget;return (+B.ins||0)+(+B.ai||0)+(+B.tutor||0);}
+function guarantorsFor(x){if(x<=0)return 0;return Math.min(10,Math.ceil(x/500000));}
+function calc(){
+ const L=S.loan,amt=+L.amount||0;
+ const shReq=amt*(+L.sharePct||0)/100;
+ const shBuy=Math.max(0,shReq-(+L.sharesNow||0));
+ const netted=S.coop.filter(c=>c.net);
+ const nettedBal=netted.reduce((a,c)=>a+(+c.bal||0),0);
+ const coopMonthOld=c=>(+c.principal||0)+(+c.bal||0)*(+c.rate||0)/1200;
+ const freed=netted.reduce((a,c)=>a+coopMonthOld(c),0);
+ const keptCoop=S.coop.filter(c=>!c.net).reduce((a,c)=>a+coopMonthOld(c),0);
+ const oldCoopAll=S.coop.reduce((a,c)=>a+coopMonthOld(c),0);
+ const netRecv=Math.max(0,amt-shBuy-nettedBal-(+L.fees||0)-(+L.insUpfront||0));
+ let pay1;
+ if(L.method==='level')pay1=pmt(+L.rate||0,+L.months||1,amt);
+ else pay1=amt/(+L.months||1)+amt*(+L.rate||0)/1200;
+ const sharesAfter=Math.max(+L.sharesNow||0,shReq);
+ const gBase=L.gBasis==='full'?amt:L.gBasis==='now'?amt-(+L.sharesNow||0):amt-sharesAfter;
+ const gNeed=guarantorsFor(gBase);
+ // ใช้เงินกู้ปิดหนี้
+ const usedClosed=S.debts.filter(d=>d.status==='closed'&&d.closed&&d.closed.viaLoan).reduce((a,d)=>a+(+d.closed.amount||0),0);
+ let cash=Math.max(0,netRecv-usedClosed);
+ const open=S.debts.filter(d=>d.status==='open');
+ const alloc={};
+ open.forEach(d=>{const b=balOf(d);if(d.useLoan&&cash>0){const a=Math.min(cash,b);alloc[d.id]=a;cash-=a;}else alloc[d.id]=0;});
+ const cashLeft=cash;
+ const needOpen=open.filter(d=>d.useLoan).reduce((a,d)=>a+balOf(d),0);
+ const short=Math.max(0,needOpen-(netRecv-usedClosed));
+ // หลังใช้เงินกู้
+ const rem=open.map(d=>{const b=balOf(d),a=alloc[d.id]||0,r=b-a;return {d,b,a,r,pay:b>0?(+d.pay||0)*(r/b):0};});
+ const remOut=rem.filter(x=>x.r>0.5&&x.d.type!=='ครอบครัว');
+ const momRem=rem.filter(x=>x.d.type==='ครอบครัว').reduce((a,x)=>a+x.r,0);
+ const remPays=remOut.reduce((a,x)=>a+x.pay,0);
+ const netAfter=(+S.income.net||0)+freed-pay1-(+L.insMonthly||0);
+ const B=S.budget;
+ const momPay=momRem>0?Math.min(+B.mom||0,momRem):0;
+ const extraPays=extrasOpen().reduce((a,x)=>a+(+x.pay||0),0);
+ const outflow=(+B.car||0)+(+B.living||0)+(+B.personal||0)+fixedBills()+(+B.save||0)+(+B.other||0)+momPay+remPays+extraPays;
+ const prepay=netAfter-outflow;
+ // ตอนนี้ (ก่อนกู้)
+ const openOutAll=S.debts.filter(d=>d.status==='open'&&d.type!=='ครอบครัว');
+ const nowPays=openOutAll.reduce((a,d)=>a+(balOf(d)>0?(+d.pay||0):0),0);
+ const nowLeft=(+S.income.net||0)-nowPays-(+B.car||0)-(+B.living||0)-fixedBills()-(+B.save||0);
+ const gross=+S.income.gross||1;
+ const dsrNow=((+S.income.house||0)+oldCoopAll+(+B.car||0)+nowPays)/gross*100;
+ const dsrAfter=((+S.income.house||0)+keptCoop+pay1+(+B.car||0)+remPays+extraPays)/gross*100;
+ // เงินสำรอง
+ const rin=S.log.filter(l=>l.type==='rin').reduce((a,l)=>a+(+l.amount||0),0);
+ const rout=S.log.filter(l=>l.type==='rout').reduce((a,l)=>a+(+l.amount||0),0);
+ const reserve=(+S.reserve.start||0)+rin-rout;
+ const essentials=(+B.living||0)+(+B.car||0)+(+B.personal||0)+(+B.ins||0)+(+B.tutor||0)+(+L.insMonthly||0);
+ const target=essentials*(+S.reserve.months||0);
+ const coopPre=Math.max(0,amt-coopBalNow());
+ return {amt,shReq,shBuy,sharesAfter,netted,nettedBal,freed,netRecv,pay1,gBase,gNeed,usedClosed,alloc,cashLeft,needOpen,short,rem,remOut,momRem,momPay,remPays,netAfter,outflow,prepay,extraPays,nowPays,nowLeft,dsrNow,dsrAfter,reserve,essentials,target,coopPre,keptCoop};
+}
+/* ===== จำลองการโปะ (สโนว์บอล ตามตำรา) ===== */
+function project(c){const A=sim3(c,true),N=sim3(c,false);const end=A.ends.coop||A.start+720;return {end,months:end-A.start,interest:A.intC,ev:A.ev,noPre:{end:N.ends.coop||N.start+720,interest:N.intC}};}
+function project_old(c){
+ const L=S.loan,start=ymOf(L.start),r=(+L.rate||0)/1200;
+ let coop=Math.max(0,c.amt-c.coopPre);
+ const pay=c.pay1;
+ const outs=c.remOut.map(x=>({name:x.d.name,b:x.r,rate:+x.d.rate||0,pay:x.pay})).sort((a,b)=>b.rate-a.rate||a.b-b.b);
+ let mom=c.momRem,momPay=+S.budget.mom||0;
+ let carLeft=+S.car.left||0;const carPay=+S.budget.car||0;
+ let base=Math.max(0,c.prepay);
+ const ev=[];let freed=0,intC=0,m=0;
+ if(c.prepay<0)ev.push({ym:start,t:'⚠️ เงินเหลือติดลบ ต้องดึงเงินสำรอง หรือปรับงบ'});
+ for(m=0;m<720&&coop>0.5;m++){
+  const ym=start+m;let extra=base+freed;
+  outs.forEach(o=>{if(o.b>0){o.b+=o.b*o.rate/1200;const p=Math.min(o.b,o.pay);o.b-=p;}});
+  if(mom>0){const p=Math.min(mom,momPay);mom-=p;extra+=momPay-p;if(mom<=0.5){mom=0;freed+=momPay;ev.push({ym,t:'💛 คืนเงินแม่ครบ'});}}else if(m===0&&c.momRem<=0&&momPay>0){/* ไม่มีหนี้แม่ */}
+  if(carLeft>0){carLeft--;if(carLeft===0){freed+=carPay;ev.push({ym,t:'🚗 ผ่อนรถครบ (+'+fmt(carPay)+'/เดือน เอาไปโปะ)'});}}
+  for(const o of outs){if(o.b>0&&extra>0){const p=Math.min(o.b,extra);o.b-=p;extra-=p;}if(o.b<=0.5&&!o.done){o.done=1;o.b=0;freed+=o.pay;ev.push({ym,t:'✅ ปิด '+o.name+' หมด'});}}
+  const i=coop*r;intC+=i;coop+=i;const p=Math.min(coop,pay+extra);coop-=p;
+ }
+ const end=start+m-1;
+ ev.push({ym:end,t:'🎉 ปิดเงินกู้สหกรณ์หมด'});
+ // ไม่โปะเลย
+ let b0=Math.max(0,c.amt-c.coopPre),i0=0,n0=0;for(;n0<720&&b0>0.5;n0++){const i=b0*r;i0+=i;b0+=i;b0-=Math.min(b0,pay);}
+ return {end,months:m,interest:intC,noPre:{end:start+n0-1,months:n0,interest:i0},ev:ev.sort((a,b)=>a.ym-b.ym)};
+}
+/* ===== แสดงผล ===== */
+const TABS=[['overview','ภาพรวม'],['advisor','ปรึกษาก่อนใช้เงิน'],['ledger','รายรับรายจ่าย'],['debts','รายการหนี้'],['loan','เงินกู้สหกรณ์'],['month','แบ่งเงินรายเดือน'],['payoff','แผนโป๊ะหนี้'],['reserve','เงินสำรอง & แม่'],['steps','ขั้นตอน']];
+const num=(path,step)=>`<input type="number" inputmode="decimal" step="${step||'any'}" data-path="${path}" value="${esc(getP(path))}">`;
+let _rd=false,_pend=false;
+function render(){
+ if(_rd){_pend=true;return;}_rd=true;
+ try{renderInner();}finally{_rd=false;}
+ if(_pend){_pend=false;setTimeout(render,0);}
+}
+function renderInner(){
+ document.documentElement.classList.toggle('dark',S.theme==='dark');
+ document.body.classList.toggle('dark',S.theme==='dark');
+ document.getElementById('tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab ${S.tab===k?'on':''}" data-act="tab" data-k="${k}">${IC[TABICON[k]]}${t}</button>`).join('');
+ const c=calc();
+ const lg=document.getElementById('logoIc');if(lg&&!lg.innerHTML)lg.innerHTML='<span style="width:26px;height:26px;display:grid">'+IC.piggy.replace('#ffaccb','#fff').replace(/#ff86b5/g,'#ffe0ec')+'</span>';
+ const v={overview:vOverview,advisor:vAdvisor,ledger:vLedger,loan:vLoan,debts:vDebts,month:vMonth,payoff:vPayoff,reserve:vReserve,steps:vSteps}[S.tab]||vOverview;
+ document.getElementById('app').innerHTML=storeBanner()+v(c)+storeFooter();
+}
+function storeBanner(){
+ const tip=`<ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px">
+  <li><b>iPhone/iPad:</b> เปิดลิงก์นี้ใน Safari แล้วกดแชร์ → "เพิ่มไปยังหน้าจอโฮม" ข้อมูลจะเก็บถาวร</li>
+  <li><b>คอมพิวเตอร์:</b> ดาวน์โหลดไฟล์เก็บไว้ในเครื่อง แล้วเปิดด้วย Chrome หรือ Edge ไฟล์เดิมทุกครั้ง (ไม่ใช่หน้าต่างไม่ระบุตัวตน)</li>
+  <li>ถ้ามีไฟล์สำรอง (.json) กด "นำเข้า" เพื่อเอาข้อมูลกลับมา</li></ul>`;
+ if(!STORE.ok)return `<div class="note b no-print" style="margin:0 0 14px"><b>⛔ เบราว์เซอร์นี้บันทึกข้อมูลไม่ได้</b> · สิ่งที่จดจะหายเมื่อปิดหน้า${tip}</div>`;
+ if(STORE.from!=='saved'&&!STORE.dismiss)return `<div class="note w no-print" style="margin:0 0 14px"><b>👋 ยินดีต้อนรับ · ยังไม่มีข้อมูลในเครื่องนี้</b><br>ครั้งแรก: กด <b>นำเข้าไฟล์ข้อมูล</b> แล้วเลือกไฟล์ .json ของคุณ (ข้อมูลอยู่ในเครื่องนี้เท่านั้น ไม่ขึ้นเว็บ) · หรือกรอกเองทีละแท็บก็ได้ · ถ้าเคยใช้แล้วเห็นข้อความนี้ แปลว่าข้อมูลถูกล้าง ให้นำเข้าไฟล์สำรองล่าสุด${tip}<div class="row" style="margin-top:8px"><button class="btn sm pri" data-act="import">⬆ นำเข้าไฟล์ข้อมูล</button><button class="btn sm" data-act="stDismiss">รับทราบ</button></div></div>`;
+ const n=(S.ledger||[]).length,days=S.lastExport?Math.floor((Date.now()-S.lastExport)/864e5):null;
+ if(n&&(days===null||days>=7))return `<div class="note w no-print" style="margin:0 0 14px">💾 ${days===null?'ยังไม่เคยสำรองข้อมูล':'สำรองข้อมูลล่าสุด '+days+' วันก่อน'} · ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น ถ้าล้างประวัติหรือเปลี่ยนเครื่องจะหาย <button class="btn sm pri" data-act="export" style="margin-left:6px">⬇ สำรองตอนนี้</button></div>`;
+ return '';
+}
+function storeFooter(){const t=S.savedAt?new Date(S.savedAt):null;return `<div class="mute no-print" style="text-align:center;font-size:12.5px;margin:18px 0 6px">💾 ${t?'บันทึกในเครื่องล่าสุด '+fmtDate(dstr(t))+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'):'ยังไม่มีการบันทึก'} · รายรับรายจ่าย ${(S.ledger||[]).length} รายการ${S.lastExport?' · สำรองล่าสุด '+fmtDate(dstr(new Date(S.lastExport))):''}</div>`;}
+function kpi(l,v,s,cls){return `<div class="kpi"><div class="l">${l}</div><div class="v ${cls||''}">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`;}
+const STATUS=[['plan','วางแผน'],['applied','ยื่นกู้แล้ว'],['approved','อนุมัติแล้ว'],['received','ได้เงินแล้ว']];
+function vOverview(c){
+ const open=S.debts.filter(d=>d.status==='open'),closed=S.debts.filter(d=>d.status==='closed');
+ const remAll=open.reduce((a,d)=>a+balOf(d),0);
+ const enough=c.short<=0.5;
+ const P=project(c);
+ const danger=[
+  {ok:!open.some(d=>/บัตร|หมุนเวียน/.test(d.type)&&balOf(d)-(c.alloc[d.id]||0)>0.5),t:'ไม่ต้องจ่ายขั้นต่ำบัตร/วงเงินหมุนเวียน (หลังใช้เงินกู้)'},
+  {ok:c.dsrAfter<=40.5,t:'ภาระหนี้ต่อรายได้ไม่เกิน 40% (หลังกู้ '+c.dsrAfter.toFixed(0)+'%)'},
+  {ok:c.prepay>=0,t:'ไม่ต้องกู้หรือดึงเงินสำรองมาจ่ายค่างวด (เงินเหลือ '+fmt(c.prepay)+')'}
+ ];
+ const nextSteps=STEPS.flatMap(g=>g.items.map((t,i)=>({k:g.k+i,t,g:g.h}))).filter(x=>!S.steps[x.k]).slice(0,4);
+ return `<div class="hero"><div><div class="eyebrow">${ic('heart',16)} แผนปลดหนี้ด้วยเงินกู้สหกรณ์</div>
+  <h2>ปลดหนี้<br><span class="gt">ให้ใจเบา</span> <span class="out">ทีละก้าว</span></h2>
+  <p>${(()=>{const q=dailyCalc();return `<span class="badge ${q.remainToday<0?'b-bad':'b-ok'}" style="font-size:13px">วันนี้ใช้ได้อีก ${fmt(q.remainToday)} บาท</span><br>`;})()}เหลือหนี้นอก <b>${fmt(remAll)}</b> บาท · ปิดแล้ว ${closed.length} จาก ${S.debts.length} รายการ · เงินโปะ/เดือน หลังกู้ <b>${fmt(c.prepay)}</b></p>
+  <div class="chips">${[['advisor','chat','อยากซื้อของ ปรึกษาก่อน'],['payoff','chart','แผนโป๊ะหนี้'],['ledger','book','จดรายรับรายจ่าย'],['debts','card','ปิดหนี้'],['reserve','piggy','เงินสำรอง']].map(([k,i,t])=>`<button class="chipb" data-act="tab" data-k="${k}">${IC[i]}${t}</button>`).join('')}</div></div>
+  <div class="art">${HERO}<button class="go" data-act="tab" data-k="advisor">ปรึกษา<br>ก่อนใช้เงิน ↗</button></div></div>
+ <div class="kpis">
+  ${kpi(ic('card')+'หนี้นอกคงเหลือ',fmt(remAll),`ปิดแล้ว ${closed.length} / ${S.debts.length} รายการ`)}
+  ${kpi(ic('bank')+'เงินกู้ที่ได้รับจริง',fmt(c.netRecv),`กู้ ${fmt(c.amt)} · หักกลบสหกรณ์เดิม ${fmt(c.nettedBal)}`)}
+  ${kpi(ic('coin')+(enough?'เงินกู้พอปิดหนี้':'เงินกู้ขาด'),enough?'+'+fmt(c.cashLeft):'−'+fmt(c.short),enough?'เหลือหลังปิดหนี้':'ยังปิดไม่ครบ',enough?'ok':'bad')}
+  ${kpi(ic('wallet')+'เงินเหลือ/เดือน ตอนนี้',fmt(c.nowLeft),'ก่อนกู้ (รวมออม '+fmt(S.budget.save)+')',c.nowLeft<0?'bad':'ok')}
+  ${kpi(ic('calc')+'เงินโปะ/เดือน หลังกู้',fmt(c.prepay),'หลังจัดงบทุกหมวดแล้ว',c.prepay<0?'bad':'ok')}
+  ${kpi(ic('chart')+'ภาระหนี้ต่อรายได้',c.dsrNow.toFixed(0)+'% → '+c.dsrAfter.toFixed(0)+'%','ตำรา: ไม่ควรเกิน 40%',c.dsrAfter>40.5?'warn':'ok')}
+  ${kpi(ic('piggy')+'เงินสำรอง',fmt(c.reserve),'เป้า '+fmt(c.target)+' ('+S.reserve.months+' เดือน)',c.reserve<(+S.reserve.min||0)?'bad':'')}
+  ${kpi(ic('shield')+'ปลอดหนี้สหกรณ์',fmtYM(P.end),'ไม่โปะ: '+fmtYM(P.noPre.end))}
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <div class="card"><h2>📌 สถานะเงินกู้</h2>
+   <div class="seg">${STATUS.map(([k,t])=>`<button class="${S.loan.status===k?'on':''}" data-act="lstatus" data-k="${k}">${t}</button>`).join('')}</div>
+   <div class="flow" style="margin-top:10px">
+    <div class="it"><span>ยอดกู้สามัญ</span><b>${fmt(c.amt)}</b></div>
+    <div class="it"><span>ค่างวด (${S.loan.method==='level'?'คงยอด':'คงต้น เดือนแรก'})</span><b>${fmt(c.pay1)}</b></div>
+    <div class="it"><span>ผู้ค้ำ</span><b class="${(+S.loan.gHave||0)>=c.gNeed?'ok':'bad'}">${S.loan.gHave||0} / ${c.gNeed} คน</b></div>
+    <div class="it"><span>หุ้นหลังกู้</span><b>${fmt(c.sharesAfter)}</b></div>
+   </div>
+  </div>
+  <div class="card"><h2>📖 ตรวจตามตำรา: สัญญาณอันตราย 3 ข้อ</h2>
+   ${danger.map(x=>`<div class="chk"><span class="ic">${x.ok?'✅':'⚠️'}</span><span>${x.t}</span></div>`).join('')}
+   <div class="note ${danger.every(x=>x.ok)?'g':'w'}">${danger.every(x=>x.ok)?'ผ่านครบทั้ง 3 ข้อ · รวมหนี้คือยารักษาอาการ ต้องยกเลิกบัตร ไม่ก่อหนี้ใหม่ และโปะทุกเดือน':'ยังมีข้อที่ไม่ผ่าน ดูรายละเอียดในแท็บ "รายการหนี้" และ "แบ่งเงินรายเดือน"'}</div>
+  </div>
+  <div class="card"><h2>➡️ ขั้นตอนถัดไป<span class="sp"></span><button class="btn sm" data-act="tab" data-k="steps">ดูทั้งหมด</button></h2>
+   ${nextSteps.length?nextSteps.map(x=>`<label class="chk" style="cursor:pointer"><input type="checkbox" data-step="${x.k}"><span>${esc(x.t)}<br><small class="mute">${esc(x.g)}</small></span></label>`).join(''):'<div class="note g">ทำครบทุกขั้นตอนแล้ว 🎉</div>'}
+  </div>
+  <div class="card"><h2>🗓 เส้นทางปลดหนี้ (ถ้าโปะตามแผน)</h2>
+   <div class="mile">${P.ev.slice(0,8).map(e=>`<span class="mute">${fmtYM(e.ym)}</span><span>${e.t}</span>`).join('')}</div>
+   <div class="note">ดอกเบี้ยเงินกู้สหกรณ์รวม ≈ ${fmt(P.interest)} (ไม่โปะเลย ≈ ${fmt(P.noPre.interest)}) · ประหยัด ≈ <b>${fmt(P.noPre.interest-P.interest)}</b></div>
+  </div>
+ </div>`;
+}
+function vLoan(c){
+ const L=S.loan;
+ return `<div class="grid">
+ <div class="card"><h2>🏦 เงินกู้สามัญใหม่</h2>
+  <div class="fld"><label>ยอดกู้ (บาท)</label>${num('loan.amount',1000)}</div>
+  <div class="fld"><label>ดอกเบี้ย (% ต่อปี)<small>ตามประกาศสหกรณ์</small></label>${num('loan.rate',0.05)}</div>
+  <div class="fld"><label>จำนวนงวด<small>ไม่เกิน 240 งวด (ข้อ 20)</small></label>${num('loan.months',1)}</div>
+  <div class="fld"><label>แบบผ่อน<small>ผู้กู้เลือกได้ (ข้อ 6)</small></label><select data-path="loan.method"><option value="level" ${L.method==='level'?'selected':''}>คงยอด (เท่ากันทุกเดือน)</option><option value="principal" ${L.method==='principal'?'selected':''}>คงต้น + ดอกเบี้ย</option></select></div>
+  <div class="fld"><label>เดือนที่เริ่มหักค่างวด</label><input type="month" data-path="loan.start" value="${esc(L.start)}"></div>
+  <div class="fld"><label>หุ้นสะสมตอนนี้</label>${num('loan.sharesNow',100)}</div>
+  <div class="fld"><label>หุ้นขั้นต่ำ (% ของยอดกู้)<small>ระบบใหม่ 10% (ข้อ 19)</small></label>${num('loan.sharePct',0.5)}</div>
+  <div class="fld"><label>ค่าใช้จ่ายอื่นที่หักจากเงินกู้<small>เช่น ดอกเบี้ยถึงวันปิดสัญญาเดิม</small></label>${num('loan.fees',100)}</div>
+  <div class="fld"><label>ค่าเบี้ยประกันชีวิต (หักจากเงินกู้)<small>ข้อ 58 · รอสหกรณ์แจ้ง</small></label>${num('loan.insUpfront',100)}</div>
+  <div class="fld"><label>ค่าเบี้ยประกัน (เฉลี่ย/เดือน)<small>ถ้าจ่ายรายปี ให้หาร 12</small></label>${num('loan.insMonthly',10)}</div>
+ </div>
+ <div class="card"><h2>🔁 หนี้สหกรณ์เดิม (เลือกหักกลบ)</h2>
+  <table><tr><th></th><th>สัญญา</th><th class="r">คงเหลือ</th><th class="r">เงินต้น/งวด</th><th class="r">ดอก %</th></tr>
+  ${S.coop.map((x,i)=>`<tr><td><input type="checkbox" data-path="coop.${i}.net" ${x.net?'checked':''}></td><td>${esc(x.name)}<br><small class="mute">${esc(x.no)}</small></td>
+   <td><input type="number" step="any" data-path="coop.${i}.bal" value="${x.bal}"></td><td><input type="number" step="any" data-path="coop.${i}.principal" value="${x.principal}"></td><td style="width:70px"><input type="number" step="0.05" data-path="coop.${i}.rate" value="${x.rate}"></td></tr>`).join('')}
+  <tr class="tot"><td></td><td>หักกลบรวม</td><td class="r">${fmt2(c.nettedBal)}</td><td colspan="2" class="r mute">ค่างวดเดิมที่หายไป ≈ ${fmt(c.freed)}/เดือน</td></tr></table>
+  <div class="note">สหกรณ์ตอบว่า <b>"หักทุกสัญญา"</b> ได้ · กู้สามัญใหม่ต้องรวมสามัญเดิม (ข้อ 22)</div>
+ </div>
+ <div class="card"><h2>💰 เงินที่ได้รับจริง</h2>
+  <div class="flow">
+   <div class="it"><span>ยอดกู้</span><b>${fmt(c.amt)}</b></div>
+   <div class="it"><span>− ซื้อหุ้นเพิ่ม (ให้ครบ ${fmt(c.shReq)})</span><span>−${fmt(c.shBuy)}</span></div>
+   <div class="it"><span>− หักกลบหนี้สหกรณ์เดิม</span><span>−${fmt(c.nettedBal)}</span></div>
+   <div class="it"><span>− ค่าใช้จ่ายอื่น + ประกัน</span><span>−${fmt((+L.fees||0)+(+L.insUpfront||0))}</span></div>
+   <div class="it sum"><span>= ได้รับจริง</span><span class="ok">${fmt(c.netRecv)}</span></div>
+   <div class="it"><span>ค่างวดใหม่ ${L.method==='level'?'(คงยอด)':'(คงต้น เดือนแรก)'}</span><b>${fmt(c.pay1)}</b></div>
+   <div class="it"><span>หักจากเงินเดือนรวมค่าหุ้น ${fmt(S.sharesMonthly)}</span><b>${fmt(c.pay1+(+S.sharesMonthly||0)+c.keptCoop)}</b></div>
+  </div>
+ </div>
+ <div class="card"><h2>🤝 ผู้ค้ำประกัน</h2>
+  <div class="fld"><label>นับจำนวนผู้ค้ำจาก<small>ระเบียบข้อ 19 ให้หักมูลค่าหุ้น · ให้สหกรณ์ยืนยัน</small></label><select data-path="loan.gBasis">
+   <option value="full" ${L.gBasis==='full'?'selected':''}>ยอดกู้เต็ม</option><option value="now" ${L.gBasis==='now'?'selected':''}>ยอดกู้ − หุ้นเดิม</option><option value="after" ${L.gBasis==='after'?'selected':''}>ยอดกู้ − หุ้นหลังซื้อ</option></select></div>
+  <div class="fld"><label>ต้องใช้ผู้ค้ำ<small>คนละไม่เกิน 500,000 (ข้อ 24)</small></label><b style="text-align:right">${c.gNeed} คน · คนละ ≈ ${fmt(c.gNeed?c.gBase/c.gNeed:0)}</b></div>
+  <div class="fld"><label>หาได้แล้ว</label>${num('loan.gHave',1)}</div>
+  ${[0,1,2,3].map(i=>`<div class="fld"><label>ผู้ค้ำคนที่ ${i+1}<small>บันทึกไว้ในเครื่องนี้เท่านั้น</small></label><input type="text" data-path="loan.gNames.${i}" value="${esc((L.gNames||[])[i]||'')}"></div>`).join('')}
+  <div class="note ${(+L.gHave||0)>=c.gNeed?'g':'w'}">${(+L.gHave||0)>=c.gNeed?'ผู้ค้ำครบแล้ว ✓ · ส่งยอดหนี้คงเหลือให้ผู้ค้ำดูทุก 6 เดือน':'ยังขาดผู้ค้ำ '+(c.gNeed-(+L.gHave||0))+' คน'}</div>
+ </div>
+ </div>`;
+}
+function debtCard(d,c,i){
+ const b=balOf(d),a=c.alloc[d.id]||0,paid=paidOf(d.id);
+ let st;
+ if(!d.useLoan)st='<span class="badge">ไม่ใช้เงินกู้</span>';
+ else if(a>=b-0.5)st='<span class="badge b-ok">เงินกู้ปิดได้เต็ม</span>';
+ else if(a>0)st=`<span class="badge b-warn">ปิดได้บางส่วน ${fmt(a)} · เหลือ ${fmt(b-a)}</span>`;
+ else st='<span class="badge b-bad">เงินกู้ไม่พอ</span>';
+ const ed=UI.edit===d.id,cl=UI.close===d.id,pp=UI.part===d.id;
+ return `<div class="debt">
+  <div class="top"><div class="ord">${i+1}</div><div><div class="nm">${esc(d.name)}</div><div class="meta">${esc(d.type)} · ดอก ${fmt2(d.rate)}% · งวด ${fmt(d.pay)}/เดือน${paid?` · จ่ายแล้ว ${fmt(paid)}`:''}</div><div style="margin-top:4px">${st}</div></div>
+   <div class="amt"><b>${fmt(b)}</b><div class="meta">คงเหลือ</div></div></div>
+  <div class="acts">
+   <button class="btn sm okb" data-act="close" data-id="${d.id}">✓ ปิดแล้ว (ลบออก)</button>
+   <button class="btn sm" data-act="part" data-id="${d.id}">จ่ายบางส่วน</button>
+   <button class="btn sm" data-act="edit" data-id="${d.id}">แก้ไข</button>
+   <span class="ticks"><label><input type="checkbox" data-path="debts.${S.debts.indexOf(d)}.useLoan" ${d.useLoan?'checked':''}> ปิดด้วยเงินกู้</label></span>
+   <span style="flex:1"></span>
+   <button class="btn sm" data-act="up" data-id="${d.id}" title="เลื่อนขึ้น">▲</button><button class="btn sm" data-act="down" data-id="${d.id}" title="เลื่อนลง">▼</button>
+  </div>
+  ${cl?`<div class="inl"><b>บันทึกการปิดหนี้ ${esc(d.name)}</b>
+   <div class="g2"><label>ยอดที่จ่ายปิดจริง<input type="number" step="any" id="cAmt" value="${Math.round(b*100)/100}"></label><label>วันที่จ่าย<input type="date" id="cDate" value="${today()}"></label></div>
+   <span class="ticks"><label><input type="checkbox" id="cVia" ${d.useLoan?'checked':''}> จ่ายจากเงินกู้สหกรณ์</label></span>
+   <div class="row"><button class="btn pri sm" data-act="closeOk" data-id="${d.id}">ยืนยันปิดหนี้</button><button class="btn sm" data-act="cancel">ยกเลิก</button></div></div>`:''}
+  ${pp?`<div class="inl"><b>บันทึกจ่ายบางส่วน ${esc(d.name)}</b>
+   <div class="g2"><label>จำนวนเงิน<input type="number" step="any" id="pAmt" value="${d.type==='ครอบครัว'?(+S.budget.mom||0):''}"></label><label>วันที่<input type="date" id="pDate" value="${today()}"></label></div>
+   <div class="row"><button class="btn pri sm" data-act="partOk" data-id="${d.id}">บันทึก</button><button class="btn sm" data-act="cancel">ยกเลิก</button></div></div>`:''}
+  ${ed?`<div class="inl"><b>แก้ไข</b>
+   <div class="g2"><label>ชื่อ<input type="text" id="eName" value="${esc(d.name)}"></label><label>ประเภท<select id="eType">${TYPES.map(t=>`<option ${t===d.type?'selected':''}>${t}</option>`).join('')}</select></label>
+   <label>ยอดหนี้ตั้งต้น<input type="number" step="any" id="eBal" value="${d.bal}"></label><label>ดอกเบี้ย %/ปี<input type="number" step="any" id="eRate" value="${d.rate}"></label>
+   <label>ค่างวด/เดือน<input type="number" step="any" id="ePay" value="${d.pay}"></label></div>
+   <div class="row"><button class="btn pri sm" data-act="editOk" data-id="${d.id}">บันทึก</button><button class="btn sm" data-act="cancel">ยกเลิก</button><span style="flex:1"></span><button class="btn sm danger" data-act="del" data-id="${d.id}">ลบถาวร</button></div></div>`:''}
+ </div>`;
+}
+const TYPES=['บัตรเครดิต','วงเงินหมุนเวียน','สินเชื่อ','ครอบครัว','อื่น ๆ'];
+const UI={edit:null,close:null,part:null,add:false};
+function vDebts(c){
+ const open=S.debts.filter(d=>d.status==='open'),closed=S.debts.filter(d=>d.status==='closed');
+ const tot=open.reduce((a,d)=>a+balOf(d),0),totLoan=open.filter(d=>d.useLoan).reduce((a,d)=>a+balOf(d),0);
+ return `<div class="grid">
+ <div class="card full"><h2>📋 หนี้ที่ยังเปิดอยู่ (${open.length})<span class="sp"></span><button class="btn sm" data-act="sort">เรียงตามตำรา</button><button class="btn sm pri" data-act="add">+ เพิ่มหนี้</button></h2>
+  <div class="flow" style="margin-bottom:10px">
+   <div class="it"><span>หนี้คงเหลือทั้งหมด</span><b>${fmt(tot)}</b></div>
+   <div class="it"><span>หนี้ที่เลือกปิดด้วยเงินกู้</span><b>${fmt(totLoan)}</b></div>
+   <div class="it"><span>เงินกู้ที่ยังไม่ได้ใช้</span><b>${fmt(Math.max(0,c.netRecv-c.usedClosed))}</b></div>
+   <div class="it sum"><span>${c.short>0.5?'เงินกู้ขาด':'เงินกู้เหลือหลังปิดหนี้'}</span><span class="${c.short>0.5?'bad':'ok'}">${c.short>0.5?'−'+fmt(c.short):'+'+fmt(c.cashLeft)}</span></div>
+  </div>
+  ${UI.add?`<div class="inl" style="margin-bottom:10px"><b>เพิ่มหนี้</b><div class="g2"><label>ชื่อ<input type="text" id="aName"></label><label>ประเภท<select id="aType">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select></label>
+   <label>ยอดหนี้<input type="number" step="any" id="aBal"></label><label>ดอกเบี้ย %/ปี<input type="number" step="any" id="aRate" value="25"></label><label>ค่างวด/เดือน<input type="number" step="any" id="aPay"></label></div>
+   <div class="row"><button class="btn pri sm" data-act="addOk">เพิ่ม</button><button class="btn sm" data-act="cancel">ยกเลิก</button></div></div>`:''}
+  ${open.map((d,i)=>debtCard(d,c,i)).join('')||'<div class="note g">ปิดหนี้นอกครบทุกรายการแล้ว 🎉</div>'}
+  <div class="note">ลำดับตามตำรา: ใช้เงินก้อน<b>ปิดทีละก้อน ดอกเบี้ยสูงก่อน</b> ถ้าดอกเท่ากันให้ยอดน้อยก่อน · หนี้แม่ไม่มีดอกเบี้ยไว้ท้ายสุด · กด "ปิดแล้ว" เมื่อจ่ายปิดจริง รายการจะย้ายไปด้านล่าง</div>
+ </div>
+ <div class="card full"><h2>✅ ปิดแล้ว (${closed.length})</h2>
+  ${closed.length?closed.map(d=>{const i=S.debts.indexOf(d),t=d.closed.ticks||{};return `<div class="debt closed"><div class="top"><div class="ord">✓</div><div><div class="nm">${esc(d.name)}</div><div class="meta">ปิดเมื่อ ${fmtDate(d.closed.date)} · จ่าย ${fmt(d.closed.amount)} ${d.closed.viaLoan?'· จากเงินกู้':''}</div></div></div>
+   <div class="ticks" style="margin-top:8px">
+    <label><input type="checkbox" data-path="debts.${i}.closed.ticks.zero" ${t.zero?'checked':''}> ยืนยันยอด 0</label>
+    ${d.type==='ครอบครัว'?'':`<label><input type="checkbox" data-path="debts.${i}.closed.ticks.cancel" ${t.cancel?'checked':''}> ยกเลิกบัตร/ปิดวงเงิน</label>
+    <label><input type="checkbox" data-path="debts.${i}.closed.ticks.letter" ${t.letter?'checked':''}> ได้หนังสือปลอดหนี้</label>
+    <label><input type="checkbox" data-path="debts.${i}.closed.ticks.ncb" ${t.ncb?'checked':''}> เครดิตบูโรขึ้นว่าปิด</label>`}
+   </div>
+   <div class="acts"><button class="btn sm" data-act="reopen" data-id="${d.id}">เปิดใหม่</button><button class="btn sm danger" data-act="del" data-id="${d.id}">ลบถาวร</button></div></div>`;}).join(''):'<div class="mute">ยังไม่มีรายการที่ปิด</div>'}
+ </div></div>`;
+}
+function vMonth(c){
+ const P=project(c);const B=S.budget;
+ const rows=[['budget.car','🚗 ค่างวดรถ','จ่ายจากบัญชี'],['budget.living','🍚 ค่าครองชีพ','อาหาร เดินทาง น้ำไฟ (งบรายวันคิดจากช่องนี้)'],['budget.ins','🛡️ ค่าประกัน','เก็บประกันคุ้มครองไว้ กันก่อหนี้ใหม่ตอนป่วย'],['budget.tutor','📚 ค่าเรียนพิเศษลูก','ปิดเทอมเอาส่วนนี้ไปโป๊ะ'],['budget.ai','🤖 ค่า AI / แอปรายเดือน','เก็บตัวที่คุ้มที่สุดตัวเดียว'],['budget.personal','🙂 ใช้ส่วนตัว','ให้รางวัลตัวเองแบบพอดี'],['budget.save','🛟 ออมเข้าเงินสำรอง (ช่วงคืนแม่)','ลดชั่วคราว · เงินสำรองเกินขั้นต่ำแล้ว'],['budget.saveAfterMom','🛟 ออมหลังคืนแม่ครบ','ตำรา: ออมทีละน้อยแต่สม่ำเสมอ'],['budget.mom','💛 คืนแม่ (ต่อเดือน)',c.momRem>0?'คงเหลือ '+fmt(c.momRem):'คืนครบแล้ว / เงินกู้ปิดให้'],['budget.other','📦 อื่น ๆ','']];
+ const target=c.remOut.length?c.remOut.slice().sort((a,b)=>b.d.rate-a.d.rate)[0].d.name+' (ดอกเบี้ยสูงสุดที่เหลือ)':'เงินกู้สหกรณ์ (หลังหนี้นอกหมด)';
+ return `<div class="grid">
+ <div class="card"><h2>💵 เงินเข้าบัญชีหลังกู้</h2>
+  <div class="fld"><label>เงินได้สุทธิตามสลิปตอนนี้</label>${num('income.net',1)}</div>
+  <div class="fld"><label>รายได้รวมตามสลิป<small>ใช้คิดภาระหนี้ต่อรายได้</small></label>${num('income.gross',1)}</div>
+  <div class="fld"><label>ค่างวดบ้าน สินเชื่อบ้าน (หักจากเงินเดือน)</label>${num('income.house',1)}</div>
+  <div class="flow" style="margin-top:8px">
+   <div class="it"><span>เงินได้สุทธิตอนนี้</span><span>${fmt(S.income.net)}</span></div>
+   <div class="it"><span>+ ค่างวดสหกรณ์เดิมที่หักกลบ</span><span>+${fmt(c.freed)}</span></div>
+   <div class="it"><span>− ค่างวดสามัญใหม่</span><span>−${fmt(c.pay1)}</span></div>
+   ${+S.loan.insMonthly?`<div class="it"><span>− ค่าเบี้ยประกัน (ต่อเดือน)</span><span>−${fmt(S.loan.insMonthly)}</span></div>`:''}
+   <div class="it sum"><span>= เข้าบัญชีหลังกู้</span><span>${fmt(c.netAfter)}</span></div>
+  </div>
+ </div>
+ <div class="card"><h2>🧮 แบ่งเงินทุกเดือน (วันเงินเดือนออก)</h2>
+  ${rows.map(([p,l,s])=>`<div class="fld"><label>${l}<small>${s}</small></label>${num(p,100)}</div>`).join('')}
+  ${c.extraPays?`<div class="fld"><label>🧾 ค่างวดหนี้อื่น (เพิ่มในแผนโป๊ะหนี้)<small>${extrasOpen().map(x=>esc(x.name)).join(', ')}</small></label><b style="text-align:right">${fmt(c.extraPays)}</b></div>`:''}
+  ${c.remOut.length?`<div class="fld"><label>💳 หนี้นอกที่ยังเหลือ<small>${c.remOut.map(x=>esc(x.d.name)).join(', ')}</small></label><b style="text-align:right">${fmt(c.remPays)}</b></div>`:''}
+  <div class="flow" style="margin-top:8px">
+   <div class="it"><span>เข้าบัญชี</span><span>${fmt(c.netAfter)}</span></div>
+   <div class="it"><span>− รวมรายจ่ายที่จัดไว้</span><span>−${fmt(c.outflow)}</span></div>
+   <div class="it sum"><span>= เงินโปะหนี้/เดือน</span><span class="${c.prepay<0?'bad':'ok'}">${fmt(c.prepay)}</span></div>
+  </div>
+  <div class="note ${c.prepay<0?'b':'g'}">${c.prepay<0?'⚠️ งบติดลบ: ลดค่าใช้จ่ายหรือยอดคืนแม่ก่อน ห้ามกู้ใหม่มาจ่าย (สัญญาณอันตรายข้อ 3)':'โปะเข้า: <b>'+esc(target)+'</b> · ตำรา: โปะหนี้ดอกเบี้ยสูงก่อน รถดอกคงที่ไว้ท้าย'}</div>
+ </div>
+ <div class="card"><h2>🚗 รถ</h2>
+  <div class="fld"><label>งวดรถที่เหลือ (งวด)<small>เมื่อครบ เงินค่างวดจะย้ายไปโปะ</small></label>${num('car.left',1)}</div>
+  <div class="note">ตำรา: เช่าซื้อรถเป็นดอกเบี้ยคงที่ (flat) ไม่ต้องรีบโปะ ผ่อนตามงวด แล้วเอาเงินโปะหนี้ดอกเบี้ยลดต้นเงินก่อน</div>
+ </div>
+ <div class="card"><h2>🗓 เส้นทางปลดหนี้สหกรณ์</h2>
+  <div class="flow">
+   <div class="it"><span>ถ้าโปะตามแผน</span><b class="ok">${fmtYM(P.end)} (${Math.floor(P.months/12)} ปี ${P.months%12} เดือน)</b></div>
+   <div class="it"><span>ถ้าไม่โปะเลย</span><span>${fmtYM(P.noPre.end)}</span></div>
+   <div class="it"><span>ดอกเบี้ยสหกรณ์รวม (โปะ / ไม่โปะ)</span><span>${fmt(P.interest)} / ${fmt(P.noPre.interest)}</span></div>
+  </div>
+  <div class="mile" style="margin-top:10px">${P.ev.map(e=>`<span class="mute">${fmtYM(e.ym)}</span><span>${e.t}</span>`).join('')}</div>
+  <div class="note">เมื่อหนี้ก้อนไหนหมด เอาค่างวดก้อนนั้นไปโปะก้อนถัดไป (สโนว์บอล) · ประมาณการ · รวมเงินเดือนขึ้นทุก ต.ค. ตามที่ตั้งในแท็บแผนโป๊ะหนี้แล้ว</div>
+ </div></div>`;
+}
+const LT={rin:'ฝากเข้าเงินสำรอง',rout:'ถอนจากเงินสำรอง',prepay:'โปะเงินกู้สหกรณ์',pay:'จ่ายหนี้'};
+function vReserve(c){
+ const pct=c.target>0?Math.min(100,c.reserve/c.target*100):0;
+ const months=(+S.budget.save||0)>0?Math.ceil(Math.max(0,c.target-c.reserve)/(+S.budget.save)):null;
+ const mom=S.debts.find(d=>d.type==='ครอบครัว');
+ const momPays=mom?S.log.filter(l=>l.type==='pay'&&l.debtId===mom.id):[];
+ const logs=S.log.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ return `<div class="grid">
+ <div class="card"><h2>🛟 เงินสำรองฉุกเฉิน</h2>
+  <div class="kpis" style="grid-template-columns:1fr 1fr">${kpi('ตอนนี้',fmt(c.reserve),'',c.reserve<(+S.reserve.min||0)?'bad':'ok')}${kpi('เป้าหมาย',fmt(c.target),S.reserve.months+' เดือนของรายจ่ายจำเป็น')}</div>
+  <div class="bar" style="margin:12px 0 4px"><i style="width:${pct}%"></i></div>
+  <div class="mute" style="font-size:13px">${pct.toFixed(0)}% ${months!=null&&c.target>c.reserve?'· ออมเดือนละ '+fmt(S.budget.save)+' ครบเป้าใน ≈ '+months+' เดือน':''}</div>
+  <div class="fld" style="margin-top:8px"><label>เงินสำรองตั้งต้น<small>เงินเก็บ (ไม่แตะในแผนปิดหนี้)</small></label>${num('reserve.start',100)}</div>
+  <div class="fld"><label>เป้าหมาย (กี่เดือนของรายจ่าย)<small>รายจ่ายจำเป็น ${fmt(c.essentials)}/เดือน</small></label>${num('reserve.months',1)}</div>
+  <div class="fld"><label>เส้นต่ำสุดที่ไม่ควรต่ำกว่า</label>${num('reserve.min',1000)}</div>
+  <div class="note"><b>กติกาเงินสำรองตามตำรา</b><br>① ใช้เฉพาะเหตุฉุกเฉิน หรือเดือนที่เงินไม่พอจ่ายค่างวด<br>② ใช้แล้วเติมคืนก่อนโปะ<br>③ ห้ามกู้ใหม่หรือรูดบัตรแทนการใช้เงินสำรอง<br>④ ออมทุกเดือนแม้จำนวนน้อย จนถึงเป้า</div>
+ </div>
+ <div class="card"><h2>💛 คืนเงินแม่</h2>
+  ${mom?`<div class="kpis" style="grid-template-columns:1fr 1fr">${kpi('คงเหลือ',fmt(mom.status==='closed'?0:balOf(mom)),'จากยอด '+fmt(mom.bal),'')}${kpi('คืนแล้ว',fmt(paidOf(mom.id)+(mom.status==='closed'?(+mom.closed.amount||0):0)),momPays.length+' ครั้ง','ok')}</div>
+  <div class="note">แม่บอกไม่ต้องคืน แต่ตั้งใจคืน · ${c.momRem>0?'หลังใช้เงินกู้เหลือ ≈ <b>'+fmt(c.momRem)+'</b> คืนเดือนละ '+fmt(S.budget.mom)+' ครบใน ≈ '+Math.ceil(c.momRem/Math.max(1,+S.budget.mom||1))+' เดือน':'เงินกู้พอคืนครบ หรือคืนครบแล้ว'}</div>
+  ${mom.status==='open'?`<div class="row" style="margin-top:10px"><input type="number" step="any" id="momAmt" value="${+S.budget.mom||''}" style="max-width:140px"><input type="date" id="momDate" value="${today()}" style="max-width:170px"><button class="btn pri sm" data-act="momPay" data-id="${mom.id}">บันทึกคืนแม่</button></div>`:''}`:'<div class="mute">ไม่มีรายการหนี้แม่</div>'}
+ </div>
+ <div class="card full"><h2>📒 บันทึกการเงินรายเดือน</h2>
+  <div class="row"><select id="lType" style="max-width:200px">${['rin','rout','prepay'].map(k=>`<option value="${k}">${LT[k]}</option>`).join('')}</select>
+   <input type="number" step="any" id="lAmt" placeholder="จำนวนเงิน" style="max-width:140px"><input type="date" id="lDate" value="${today()}" style="max-width:170px"><input type="text" id="lNote" placeholder="หมายเหตุ" style="max-width:220px"><button class="btn pri sm" data-act="logAdd">บันทึก</button></div>
+  <div class="mute" style="font-size:13px;margin-top:6px">โปะสหกรณ์สะสม: <b>${fmt(c.coopPre)}</b> · การจ่ายหนี้แต่ละก้อนบันทึกจากแท็บ "รายการหนี้" (จ่ายบางส่วน)</div>
+  <table style="margin-top:8px"><tr><th>วันที่</th><th>รายการ</th><th class="r">จำนวน</th><th>หมายเหตุ</th><th></th></tr>
+  ${logs.map(l=>`<tr><td>${fmtDate(l.date)}</td><td>${LT[l.type]||l.type}${l.debtId&&debtById(l.debtId)?' · '+esc(debtById(l.debtId).name):''}</td><td class="r ${l.type==='rout'?'bad':''}">${l.type==='rout'?'−':''}${fmt(l.amount)}</td><td>${esc(l.note||'')}</td><td class="r"><button class="btn sm danger" data-act="logDel" data-id="${l.id}">ลบ</button></td></tr>`).join('')||'<tr><td colspan="5" class="mute">ยังไม่มีบันทึก</td></tr>'}</table>
+ </div></div>`;
+}
+const STEPS=[
+ {k:'a',h:'1 · ก่อนได้เงินกู้',items:['ถามสหกรณ์: ยอดกู้ ค่าหุ้นที่ซื้อเพิ่ม เงินสุทธิ ค่างวด ค่าเบี้ยประกัน และวันที่ได้เงิน','ได้ผู้ค้ำครบตามที่สหกรณ์กำหนด','เตรียมเอกสารยื่นกู้ (สลิป บัตรผู้กู้/ผู้ค้ำ)','ยื่นกู้กับสหกรณ์','ขอยอดปิดบัญชีจากเจ้าหนี้ทุกราย 3–5 วันก่อนได้เงิน']},
+ {k:'b',h:'2 · วันที่ได้เงิน',items:['ปิดหนี้ให้หมดภายใน 1–2 วัน ตามลำดับในรายการหนี้','จ่ายผ่านช่องทางทางการเท่านั้น ไม่โอนเข้าบัญชีบุคคล','เก็บสลิปทุกใบ และกด "ปิดแล้ว" ในหน้านี้']},
+ {k:'c',h:'3 · ภายใน 1–7 วันหลังจ่าย',items:['โทรยืนยันยอด 0 กับเจ้าหนี้ทุกราย','ยกเลิกบัตรเครดิตและปิดวงเงินหมุนเวียนทุกราย','ลบแอปกู้เงินออกจากโทรศัพท์','ขอหนังสือปลอดหนี้จากทุกราย','ยกเลิกการหักบัญชีอัตโนมัติ','สินเชื่อที่มีหลักประกัน: รับเอกสาร/หลักประกันคืน (ถ้ามี)']},
+ {k:'d',h:'4 · ภายใน 1–3 เดือน',items:['ตรวจเครดิตบูโร (NCB) ทุกบัญชีขึ้นว่าปิดแล้ว','เก็บสลิปและหนังสือปลอดหนี้ไว้ในแฟ้มเดียว อย่างน้อย 5 ปี']},
+ {k:'e',h:'5 · ทุกเดือน',items:['วันเงินเดือนออก แบ่งเงินตามแท็บ "แบ่งเงินรายเดือน"','บันทึกโปะ/ออม/คืนแม่ในหน้านี้','รายงานยอดหนี้ให้ผู้ค้ำทุก 6 เดือน','ไม่ก่อหนี้ใหม่ ไม่รับค้ำเพิ่ม']}
+];
+function vSteps(){
+ const all=STEPS.reduce((a,g)=>a+g.items.length,0),dn=STEPS.reduce((a,g)=>a+g.items.filter((_,i)=>S.steps[g.k+i]).length,0);
+ return `<div class="card steps"><h2>🧭 ขั้นตอนปิดหนี้<span class="sp"></span><span class="badge b-pri">${dn}/${all}</span></h2>
+  <div class="bar"><i style="width:${all?dn/all*100:0}%"></i></div>
+  ${STEPS.map(g=>`<h3>${g.h}</h3>${g.items.map((t,i)=>`<label class="${S.steps[g.k+i]?'dn':''}"><input type="checkbox" data-step="${g.k}${i}" ${S.steps[g.k+i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}`).join('')}
+  <div class="note w">⚠️ ระวังมิจฉาชีพ: ช่วงมีเงินก้อน ถ้ามีคนโทรมาให้โอนเงิน ให้วางสายแล้วโทรกลับเบอร์หลังบัตรหรือเว็บไซต์ทางการ · ถ้ามีคนเสนอวงเงินใหม่หลังปิดหนี้ ปฏิเสธทันที</div>
+  <div class="no-print row" style="margin-top:14px"><button class="btn sm danger" data-act="reset">ล้างข้อมูลทั้งหมดกลับค่าเริ่มต้น</button></div>
+ </div>`;
+}
+/* ===== ไอคอนการเงินแบบพาสเทล ===== */
+const IC={
+ wallet:`<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="14" rx="4" fill="#ffb3cf"/><path d="M5 6l9-3.2a2 2 0 0 1 2.6 1.3L17.2 6" fill="#ff7eb0"/><rect x="14" y="10.5" width="7.5" height="5" rx="2.5" fill="#fff"/><circle cx="16.8" cy="13" r="1.2" fill="#ff4f9a"/></svg>`,
+ bank:`<svg viewBox="0 0 24 24"><path d="M12 2.5l9.5 5H2.5z" fill="#8fb4ff"/><rect x="4" y="9" width="2.6" height="8" rx="1" fill="#b9cdff"/><rect x="8.5" y="9" width="2.6" height="8" rx="1" fill="#b9cdff"/><rect x="12.9" y="9" width="2.6" height="8" rx="1" fill="#b9cdff"/><rect x="17.4" y="9" width="2.6" height="8" rx="1" fill="#b9cdff"/><rect x="2.5" y="18" width="19" height="3.2" rx="1.4" fill="#3d7bfd"/><circle cx="12" cy="6" r="1.3" fill="#fff"/></svg>`,
+ card:`<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3.5" fill="#c6b6ff"/><rect x="2" y="8.3" width="20" height="2.8" fill="#8b72ff"/><rect x="5" y="14" width="6" height="2" rx="1" fill="#fff"/><circle cx="17" cy="15" r="1.8" fill="#ff9b6a"/><circle cx="18.6" cy="15" r="1.8" fill="#ffc46b" opacity=".85"/></svg>`,
+ calc:`<svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="4" fill="#9ee6d3"/><rect x="6.5" y="5" width="11" height="4.2" rx="1.5" fill="#fff"/><g fill="#2bb594"><circle cx="8.5" cy="12.5" r="1.3"/><circle cx="12" cy="12.5" r="1.3"/><circle cx="15.5" cy="12.5" r="1.3"/><circle cx="8.5" cy="16.3" r="1.3"/><circle cx="12" cy="16.3" r="1.3"/></g><rect x="14.3" y="15" width="2.5" height="3.6" rx="1.2" fill="#ff4f9a"/></svg>`,
+ chat:`<svg viewBox="0 0 24 24"><path d="M4 4h16a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 20 18h-8l-5 3.5V18H4a2.5 2.5 0 0 1-2.5-2.5v-9A2.5 2.5 0 0 1 4 4z" fill="#ffc8a8"/><circle cx="12" cy="11" r="4.6" fill="#ffd36b"/><text x="12" y="13.6" font-size="7" text-anchor="middle" fill="#c07a00" font-family="sans-serif" font-weight="700">฿</text></svg>`,
+ book:`<svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="15.5" height="19" rx="3" fill="#ffd0e2"/><rect x="4" y="2.5" width="3.5" height="19" rx="1.5" fill="#ff7eb0"/><rect x="9.5" y="7" width="7.5" height="1.8" rx=".9" fill="#fff"/><rect x="9.5" y="10.5" width="5.5" height="1.8" rx=".9" fill="#fff"/><circle cx="17.5" cy="17.5" r="3.6" fill="#3d7bfd"/><path d="M16 17.5h3M17.5 16v3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+ piggy:`<svg viewBox="0 0 24 24"><ellipse cx="11.5" cy="13.5" rx="8" ry="6.3" fill="#ffaccb"/><path d="M6.5 8.5l-.6-3.4 3.3 1.8z" fill="#ff86b5"/><rect x="5.5" y="17.5" width="2.6" height="3.5" rx="1.2" fill="#ff86b5"/><rect x="13.5" y="17.5" width="2.6" height="3.5" rx="1.2" fill="#ff86b5"/><ellipse cx="19.4" cy="13.3" rx="2.2" ry="1.8" fill="#ff86b5"/><circle cx="8.6" cy="11.6" r=".9" fill="#5b2a44"/><rect x="10" y="7.6" width="4.4" height="1.3" rx=".65" fill="#d94b86"/><circle cx="12.2" cy="3.8" r="2.6" fill="#ffd36b"/></svg>`,
+ check:`<svg viewBox="0 0 24 24"><rect x="3" y="2.5" width="18" height="19" rx="4" fill="#b8e6ff"/><path d="M7 8.5l1.6 1.6L11.5 7" stroke="#1b8fd6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 14.5l1.6 1.6 2.9-3.1" stroke="#1b8fd6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="7.7" width="5" height="1.8" rx=".9" fill="#fff"/><rect x="13" y="13.7" width="5" height="1.8" rx=".9" fill="#fff"/></svg>`,
+ coin:`<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="8" ry="3.5" fill="#f5b83d"/><rect x="4" y="9" width="16" height="7" fill="#f5b83d"/><ellipse cx="12" cy="9" rx="8" ry="3.5" fill="#ffd96b"/><text x="12" y="11" font-size="5.5" text-anchor="middle" fill="#b07300" font-family="sans-serif" font-weight="700">฿</text></svg>`,
+ shield:`<svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="#a8e8cf"/><path d="M8.3 12l2.5 2.5 4.9-5" stroke="#16a37a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ heart:`<svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6z" fill="#ff8fb8"/><circle cx="8.6" cy="9.6" r="1.2" fill="#fff" opacity=".8"/></svg>`,
+ car:`<svg viewBox="0 0 24 24"><path d="M4 12l2-5h12l2 5v5H4z" fill="#8fb4ff"/><rect x="2.5" y="11.5" width="19" height="6" rx="2.5" fill="#3d7bfd"/><rect x="7" y="8" width="10" height="3.2" rx="1" fill="#e5eeff"/><circle cx="7" cy="18" r="2.2" fill="#17123a"/><circle cx="17" cy="18" r="2.2" fill="#17123a"/></svg>`,
+ chart:`<svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1.5" fill="#ffb3cf"/><rect x="10" y="7" width="4" height="14" rx="1.5" fill="#c6b6ff"/><rect x="17" y="3" width="4" height="18" rx="1.5" fill="#8fb4ff"/></svg>`,
+ bag:`<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5a1.5 1.5 0 0 1-1.5 1.5H7.7a1.5 1.5 0 0 1-1.5-1.5z" fill="#ffc8a8"/><path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9" stroke="#ff7a45" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="12" cy="15" r="2.4" fill="#ffd36b"/></svg>`
+};
+const ic=(n,s)=>`<span style="display:inline-grid;width:${s||22}px;height:${s||22}px">${IC[n]||''}</span>`;
+const TABICON={overview:'wallet',loan:'bank',debts:'card',month:'calc',payoff:'chart',advisor:'chat',ledger:'book',reserve:'piggy',steps:'check'};
+const HERO=`<svg viewBox="0 0 300 280" aria-hidden="true">
+ <defs><radialGradient id="hb" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></radialGradient>
+ <linearGradient id="hp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2da"/><stop offset="1" stop-color="#ff7fb2"/></linearGradient>
+ <linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#f5b23d"/></linearGradient></defs>
+ <circle cx="150" cy="140" r="122" fill="url(#hb)" stroke="#fff" stroke-width="3"/>
+ <ellipse cx="150" cy="232" rx="92" ry="16" fill="#f7a9c6" opacity=".45"/>
+ <g transform="translate(62 214)"><ellipse cx="20" cy="10" rx="20" ry="7" fill="#f5b23d"/><rect x="0" y="-6" width="40" height="16" fill="#f5b23d"/><ellipse cx="20" cy="-6" rx="20" ry="7" fill="url(#hc)"/></g>
+ <g transform="translate(66 196)"><ellipse cx="16" cy="8" rx="16" ry="6" fill="#f5b23d"/><rect x="0" y="-4" width="32" height="12" fill="#f5b23d"/><ellipse cx="16" cy="-4" rx="16" ry="6" fill="url(#hc)"/></g>
+ <ellipse cx="160" cy="160" rx="78" ry="60" fill="url(#hp)"/>
+ <path d="M108 112l-8-30 30 16z" fill="#ff8fbb"/><path d="M196 108l14-26 6 32z" fill="#ff8fbb"/>
+ <rect x="112" y="200" width="20" height="30" rx="9" fill="#ff86b5"/><rect x="186" y="200" width="20" height="30" rx="9" fill="#ff86b5"/>
+ <ellipse cx="236" cy="160" rx="18" ry="15" fill="#ff8fbb"/><circle cx="231" cy="158" r="3" fill="#c94f84"/><circle cx="242" cy="158" r="3" fill="#c94f84"/>
+ <circle cx="196" cy="138" r="6" fill="#4a2340"/><circle cx="198" cy="136" r="2" fill="#fff"/>
+ <ellipse cx="214" cy="170" rx="9" ry="5" fill="#ff6fa6" opacity=".6"/>
+ <rect x="140" y="104" width="40" height="8" rx="4" fill="#d94b86"/>
+ <g transform="translate(160 40)"><circle r="24" fill="url(#hc)" stroke="#f5b23d" stroke-width="3"/><text y="9" text-anchor="middle" font-size="26" font-family="sans-serif" font-weight="700" fill="#b07300">฿</text></g>
+ <path d="M160 70v26" stroke="#f5b23d" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>
+ <g fill="#fff"><circle cx="70" cy="80" r="5"/><circle cx="240" cy="70" r="4"/><circle cx="252" cy="220" r="3"/></g>
+ <path d="M58 120l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#fff"/><path d="M246 104l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#ffd36b"/>
+</svg>`;
+/* ===== งบรายวัน ===== */
+const DAILY_CATS=['food','shop','fun','health','outother'];
+const DUI={open:false};
+function dstr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dailySpent(ds){return (S.ledger||[]).filter(t=>t.kind==='out'&&t.date===ds&&DAILY_CATS.includes(t.cat)).reduce((a,t)=>a+(+t.amount||0),0);}
+function dailyCalc(){
+ const D=S.daily,B=S.budget,now=new Date(),td=dstr(now),ym=td.slice(0,7);
+ const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),day=now.getDate();
+ const pool=Math.max(0,(+B.living||0)+(+B.personal||0)-(+D.bills||0)-(+D.travel||0));
+ const base=+D.override>0?+D.override:pool/dim;
+ const firstDs=(S.ledger||[]).map(t=>t.date||'').filter(x=>x.slice(0,7)===ym).sort()[0];
+ const startDay=firstDs?Math.min(day,+firstDs.slice(8,10)):day; // เริ่มนับตั้งแต่วันแรกที่จดในเดือนนี้
+ const monthPool=base*(dim-startDay+1);
+ const before=(S.ledger||[]).filter(t=>t.kind==='out'&&DAILY_CATS.includes(t.cat)&&(t.date||'').slice(0,7)===ym&&t.date<td).reduce((a,t)=>a+(+t.amount||0),0);
+ const spentToday=dailySpent(td);
+ const left=dim-day+1;
+ const adj=Math.max(0,(monthPool-before)/left);
+ const todayBudget=D.mode==='adjust'?adj:base;
+ // สัปดาห์ (จันทร์–อาทิตย์)
+ const wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);
+ const week=[];for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const ds=dstr(d);week.push({ds,d,spent:dailySpent(ds),future:ds>td});}
+ const wSpent=week.reduce((a,w)=>a+w.spent,0),wBudget=base*7;
+ // ต่อเนื่อง: วันที่จดแล้วและไม่เกินงบ นับย้อนจากเมื่อวาน
+ const days=new Set((S.ledger||[]).map(t=>t.date));let streak=0;
+ for(let i=1;i<=120;i++){const d=new Date(now);d.setDate(now.getDate()-i);const ds=dstr(d);if(!days.has(ds))break;if(dailySpent(ds)>base+0.5)break;streak++;}
+ const monthSpent=before+spentToday;
+ return {startDay,td,dim,day,pool,base,monthPool,before,spentToday,left,adj,todayBudget,week,wSpent,wBudget,streak,monthSpent,remainToday:todayBudget-spentToday};
+}
+function vDaily(){
+ const D=S.daily,q=dailyCalc(),over=q.remainToday<0,p=q.todayBudget?Math.min(100,q.spentToday/q.todayBudget*100):0;
+ const ringCol=over?'var(--bad)':p>80?'#ffb36b':'#2bc79a';
+ const maxW=Math.max(q.base*1.4,...q.week.map(w=>w.spent),1);
+ const DN=['จ','อ','พ','พฤ','ศ','ส','อา'];
+ const bars=q.week.map((w,i)=>{const h=w.spent/maxW*100,isT=w.ds===q.td;const col=w.spent>q.base+0.5?'#ff7b88':'#7fdcc0';return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+  <div style="font-size:11px;color:var(--mute);height:14px">${w.spent?fmt(w.spent):''}</div>
+  <div style="height:90px;width:100%;display:flex;align-items:flex-end;justify-content:center;position:relative">
+   <div style="position:absolute;left:0;right:0;bottom:${q.base/maxW*100}%;border-top:2px dashed var(--lav)"></div>
+   <div style="width:62%;height:${w.future?0:Math.max(h,w.spent?4:2)}%;background:${w.future?'transparent':w.spent?col:'var(--chip)'};border-radius:8px 8px 4px 4px"></div></div>
+  <div style="font-size:12px;${isT?'color:var(--pri);font-weight:700':'color:var(--mute)'}">${DN[i]}${isT?' •':''}</div></div>`;}).join('');
+ const quick=[['food',50,'🍜'],['food',80,'🍱'],['food',120,'🍛'],['shop',100,'🛍️'],['outother',60,'☕']];
+ return `<div class="card full" style="background:linear-gradient(135deg,rgba(127,220,192,.16),rgba(255,143,184,.14)),var(--card)">
+  <div class="eyebrow">${ic('wallet',16)} งบรายวัน · ${fmtDate(q.td)}</div>
+  <h2 style="display:block;font-size:20px">วันนี้ใช้ได้<span class="gt">อีกเท่าไหร่</span></h2>
+  <div class="row" style="gap:18px;flex-wrap:nowrap;align-items:center">
+   <div class="donut" style="width:140px;height:140px;background:conic-gradient(${ringCol} 0 ${p}%,var(--chip) ${p}% 100%)"><span><div>${over?'เกินงบ':'เหลือ'}<b class="${over?'bad':'ok'}" style="font-size:22px">${fmt(Math.abs(q.remainToday))}</b>บาท</div></span></div>
+   <div style="flex:1;min-width:0;display:grid;gap:6px;font-size:14px">
+    <div class="row" style="justify-content:space-between"><span>งบวันนี้</span><b>${fmt(q.todayBudget)}</b></div>
+    <div class="row" style="justify-content:space-between"><span>ใช้ไปแล้ว</span><b class="${over?'bad':''}">${fmt(q.spentToday)}</b></div>
+    <div class="row" style="justify-content:space-between"><span>เฉลี่ยที่เหลือเดือนนี้</span><b>${fmt(q.adj)}/วัน</b></div>
+    ${q.streak?`<div><span class="badge b-ok">🔥 อยู่ในงบต่อเนื่อง ${q.streak} วัน</span></div>`:''}
+   </div>
+  </div>
+  <div class="note ${over?'b':q.adj<q.base*0.85?'w':'g'}">${over?'⚠️ วันนี้เกินงบแล้ว · พรุ่งนี้งบเฉลี่ยจะลดลง ลองทำอาหารเอง/งดของไม่จำเป็น':q.adj<q.base*0.85?'🟡 เดือนนี้ใช้เร็วกว่าแผน · ช่วงที่เหลือเฉลี่ยได้วันละ '+fmt(q.adj)+' บาท':'💚 ดีมาก! อยู่ในงบ · เงินที่เหลือสิ้นเดือนเอาไปโป๊ะหนี้หรือเติมเงินสำรอง'}</div>
+  <div class="row" style="margin-top:12px;gap:6px"><span class="mute" style="font-size:13px">จดเร็ว:</span>${quick.map(([c,a,e])=>`<button class="chipb" data-act="dQuick" data-k="${c}" data-id="${a}">${e} ${a}</button>`).join('')}</div>
+  <div style="margin-top:14px"><div class="row" style="justify-content:space-between;font-size:14px"><b class="disp">สัปดาห์นี้</b><span class="${q.wSpent>q.wBudget?'bad':''}">${fmt(q.wSpent)} / ${fmt(q.wBudget)}</span></div>
+   <div class="bar ${q.wSpent>q.wBudget?'bad':'ok'}" style="margin:6px 0 10px"><i style="width:${Math.min(100,q.wSpent/q.wBudget*100)}%"></i></div>
+   <div style="display:flex;gap:4px">${bars}</div>
+   <div class="mute" style="font-size:12px;margin-top:4px">เส้นประ = งบวันละ ${fmt(q.base)} · นับเฉพาะ อาหาร ช้อปปิ้ง สังสรรค์ สุขภาพ อื่น ๆ (ไม่นับบิล ค่าเดินทาง ผ่อนรถ หนี้ ออม)</div></div>
+  <div class="row" style="justify-content:space-between;margin-top:12px;font-size:14px"><span>เดือนนี้ใช้ไป ${fmt(q.monthSpent)} จาก ${fmt(q.monthPool)}${q.startDay>1?` <span class="mute" style="font-size:12px">(นับตั้งแต่วันที่ ${q.startDay})</span>`:''}</span><button class="btn sm" data-act="dOpen">⚙️ ตั้งงบ</button></div>
+  ${DUI.open?`<div class="inl">
+   <div class="seg"><button class="${D.mode!=='adjust'?'on':''}" data-act="dMode" data-k="fixed">งบคงที่ทุกวัน</button><button class="${D.mode==='adjust'?'on':''}" data-act="dMode" data-k="adjust">ปรับตามที่ใช้ไป</button></div>
+   <div class="fld"><label>ค่าครองชีพ + ใช้ส่วนตัว/เดือน<small>จากแท็บแบ่งเงินรายเดือน</small></label><b style="text-align:right">${fmt((+S.budget.living||0)+(+S.budget.personal||0))}</b></div>
+   <div class="fld"><label>− บิลประจำ/เดือน<small>ไฟ น้ำ เน็ต โทรศัพท์ ประกัน</small></label>${num('daily.bills',100)}</div>
+   <div class="fld"><label>− ค่าเดินทาง/น้ำมัน/เดือน</label>${num('daily.travel',100)}</div>
+   <div class="fld"><label>= งบใช้จ่ายรายวัน<small>${fmt(q.pool)} ÷ ${q.dim} วัน</small></label><b style="text-align:right">${fmt(q.pool/q.dim)}/วัน</b></div>
+   <div class="fld"><label>หรือกำหนดเอง (บาท/วัน)<small>0 = คำนวณอัตโนมัติ</small></label>${num('daily.override',10)}</div>
+  </div>`:''}
+ </div>`;
+}
+
+/* ===== บัญชีรายรับรายจ่าย ===== */
+const CATS={
+ in:[['salary','เงินเดือน','💼','#e6f0ff'],['side','รายได้เสริม','✨','#fff1d6'],['bonus','โบนัส','🎁','#ffe6f0'],['inother','อื่น ๆ','🪙','#eef0f5']],
+ out:[['food','อาหาร','🍜','#fff1d6','living'],['travel','เดินทาง/น้ำมัน','⛽','#e6f0ff','living'],['home','บ้าน/น้ำไฟ/เน็ต','🏠','#e6f8f1','living'],['health','สุขภาพ','💊','#ffeef0','living'],['shop','ช้อปปิ้ง','🛍️','#f1e9ff','personal'],['fun','สังสรรค์/บันเทิง','🎉','#ffe6f0','personal'],['carpay','ผ่อนรถ','🚗','#e6f0ff','car'],['tutor','เรียนพิเศษลูก','📚','#e6f8f1','fixed'],['ins','ประกัน','🛡️','#e6f0ff','fixed'],['ai','ค่า AI/แอป','🤖','#f1e9ff','fixed'],['debt','จ่าย/โปะหนี้','💳','#f1e9ff','debt'],['mom','ให้/คืนแม่','💛','#fff6d1','mom'],['saving','ออม','🐷','#ffe6f0','save'],['outother','อื่น ๆ','📦','#eef0f5','other']]
+};
+const catOf=(k,id)=>CATS[k].find(c=>c[0]===id)||CATS[k][CATS[k].length-1];
+const LUI={kind:'out',cat:'food',month:today().slice(0,7)};
+function monthTx(m){return (S.ledger||[]).filter(t=>(t.date||'').slice(0,7)===m);}
+function vLedger(c){
+ const m=LUI.month,tx=monthTx(m).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const inc=tx.filter(t=>t.kind==='in').reduce((a,t)=>a+(+t.amount||0),0),out=tx.filter(t=>t.kind==='out').reduce((a,t)=>a+(+t.amount||0),0);
+ const byCat={};tx.filter(t=>t.kind==='out').forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+(+t.amount||0));
+ const cols=['#ff7eb0','#8fb4ff','#ffb36b','#7fdcc0','#b9a7ff','#ffd36b','#ff9b9b','#9ad0ff','#c6e98a','#f3a6ff','#c9c4d8'];
+ let acc=0;const seg=CATS.out.map((cc,i)=>{const v=byCat[cc[0]]||0;if(!v||!out)return '';const a=acc/out*360,b=(acc+v)/out*360;acc+=v;return `${cols[i]} ${a}deg ${b}deg`;}).filter(Boolean).join(',');
+ const grp={living:0,personal:0};tx.filter(t=>t.kind==='out').forEach(t=>{const g=catOf('out',t.cat)[4];if(g in grp)grp[g]+=(+t.amount||0);});
+ const B=S.budget;const bars=[['living','ค่าครองชีพ (อาหาร เดินทาง บ้าน สุขภาพ)',+B.living||0],['personal','ใช้ส่วนตัว (ช้อปปิ้ง สังสรรค์)',+B.personal||0]];
+ const cats=CATS[LUI.kind];
+ return `<div class="grid">${vDaily()}
+ <div class="card"><div class="eyebrow">${ic('book',16)} บันทึกรายวัน</div><h2>จดรายรับ<span class="gt">รายจ่าย</span></h2>
+  <div class="seg"><button class="${LUI.kind==='out'?'on':''}" data-act="lkind" data-k="out">💸 รายจ่าย</button><button class="${LUI.kind==='in'?'on':''}" data-act="lkind" data-k="in">💰 รายรับ</button></div>
+  <div class="catpick" style="margin:12px 0">${cats.map(cc=>`<button class="${LUI.cat===cc[0]?'on':''}" data-act="lcat" data-k="${cc[0]}">${cc[2]} ${cc[1]}</button>`).join('')}</div>
+  <div class="inl" style="margin-top:0"><div class="g2"><label>จำนวนเงิน<input type="number" step="any" id="tAmt" inputmode="decimal" placeholder="0"></label><label>วันที่<input type="date" id="tDate" value="${today()}"></label></div>
+  <label>หมายเหตุ<input type="text" id="tNote" placeholder="เช่น ข้าวกลางวัน"></label>
+  <button class="btn grad" data-act="txAdd">+ บันทึก${LUI.kind==='in'?'รายรับ':'รายจ่าย'}</button></div>
+ </div>
+ <div class="card"><h2><span class="ic2">${IC.chart}</span>สรุปเดือน<span class="sp"></span><input type="month" id="lMonth" value="${m}" style="max-width:160px"></h2>
+  <div class="kpis" style="grid-template-columns:1fr 1fr 1fr">${kpi('รายรับ',fmt(inc),'','ok')}${kpi('รายจ่าย',fmt(out),'','bad')}${kpi('คงเหลือ',fmt(inc-out),'',inc-out<0?'bad':'ok')}</div>
+  <div class="row" style="margin-top:14px;gap:16px;align-items:center;flex-wrap:nowrap">
+   <div class="donut" style="background:${seg?`conic-gradient(${seg})`:'var(--chip)'}"><span><div>รายจ่าย<b>${fmt(out)}</b></div></span></div>
+   <div style="flex:1;min-width:0">${CATS.out.map((cc,i)=>byCat[cc[0]]?`<div class="cat"><div class="dot" style="background:${cc[3]}">${cc[2]}</div><div style="font-size:13.5px">${cc[1]}<div class="bar" style="height:6px;margin-top:3px"><i style="width:${byCat[cc[0]]/out*100}%;background:${cols[i]}"></i></div></div><b style="font-size:13.5px">${fmt(byCat[cc[0]])}</b></div>`:'').join('')||'<div class="mute">ยังไม่มีรายจ่ายเดือนนี้</div>'}</div>
+  </div>
+  ${bars.map(([k,l,bud])=>{const used=grp[k],p=bud?used/bud*100:0;return `<div style="margin-top:12px;font-size:13.5px"><div class="row" style="justify-content:space-between"><span>${l}</span><span class="${p>100?'bad':''}">${fmt(used)} / ${fmt(bud)}</span></div><div class="bar ${p>100?'bad':p>85?'':'ok'}" style="margin-top:4px"><i style="width:${Math.min(100,p)}%"></i></div></div>`;}).join('')}
+  <div class="note ${grp.personal>(+B.personal||0)?'w':''}">${grp.personal>(+B.personal||0)?'⚠️ ใช้ส่วนตัวเกินงบแล้ว เดือนนี้ชะลอการซื้อของที่ "อยากได้"':'💡 ตำรา: จดทุกบาททำให้เห็นรูรั่ว · งบมาจากแท็บ "แบ่งเงินรายเดือน"'}</div>
+ </div>
+ <div class="card full"><h2><span class="ic2">${IC.book}</span>รายการเดือน ${esc(fmtYM(ymOf(m)))} <span class="badge">${tx.length} รายการ</span></h2>
+  ${tx.map(t=>{const cc=catOf(t.kind,t.cat);return `<div class="tx"><div class="dot" style="background:${cc[3]}">${cc[2]}</div><div><div>${esc(cc[1])}${t.note?` · <span class="mute">${esc(t.note)}</span>`:''}</div><div class="mute" style="font-size:12.5px">${fmtDate(t.date)}</div></div><b class="${t.kind==='in'?'ok':'bad'}">${t.kind==='in'?'+':'−'}${fmt(t.amount)}</b><button class="btn sm danger" data-act="txDel" data-id="${t.id}">ลบ</button></div>`;}).join('')||'<div class="mute">ยังไม่มีรายการ · เริ่มจดจากการ์ดด้านบนได้เลย</div>'}
+ </div></div>`;
+}
+/* ===== ปรึกษาก่อนใช้เงิน (กฎตามตำรา ทำงานในเครื่อง) ===== */
+const AUI={buy:null,cash:null};
+function hiDebts(c){return c.remOut.filter(x=>(+x.d.rate||0)>=10).map(x=>({name:x.d.name,rate:+x.d.rate,b:x.r})).sort((a,b)=>b.rate-a.rate||a.b-b.b);}
+function spentPersonal(){return monthTx(today().slice(0,7)).filter(t=>t.kind==='out'&&catOf('out',t.cat)[4]==='personal').reduce((a,t)=>a+(+t.amount||0),0);}
+function adviseBuy(q,c){
+ const price=+q.price||0,cash=+q.cash||0,min=+S.reserve.min||0,after=cash-price,tgt=c.target;
+ const hi=hiDebts(c),why=[],tip=[];let lv=0;const up=n=>{if(n>lv)lv=n;};
+ if(price<=0)return null;
+ if(q.method!=='cash'){up(2);why.push('การ'+(q.method==='card'?'รูดบัตร':q.method==='inst'?'ผ่อน (แม้ 0%)':'กู้')+'คือการก่อหนี้ใหม่ · ตำราข้อแรก: <b>หยุดก่อหนี้ใหม่</b> ระหว่างปลดหนี้');}
+ if(price>cash){up(2);why.push('เงินสดมี '+fmt(cash)+' ไม่พอราคา '+fmt(price));}
+ else if(after<min){if(q.kind==='need'){up(1);why.push('ซื้อแล้วเงินเหลือ '+fmt(after)+' ต่ำกว่าเส้นต่ำสุด '+fmt(min)+' → ใช้ได้เฉพาะจำเป็นจริง และต้องเติมเงินสำรองคืนก่อนโปะหนี้');}else{up(2);why.push('ซื้อแล้วเงินสำรองเหลือ '+fmt(after)+' ต่ำกว่าเส้นต่ำสุด '+fmt(min)+' → ไม่ควรใช้เงินสำรองซื้อของที่อยากได้');}}
+ if(q.kind==='want'){
+  if(c.prepay<0){up(2);why.push('งบเดือนนี้ติดลบ '+fmt(-c.prepay)+' · ต้องอุดเงินขาดก่อน');}
+  if(after<tgt&&after>=min){up(1);why.push('เงินสำรองยังไม่ถึงเป้า '+fmt(tgt)+' (ซื้อแล้วเหลือ '+fmt(after)+')');}
+  if(S.loan.status!=='received'&&S.debts.some(d=>d.status==='open'&&(+d.rate||0)>=15)){up(1);why.push('ยังไม่ได้เงินกู้ · ตอนนี้หนี้ดอก 15–25% ยังเดินอยู่ทุกวัน รอปิดหนี้ให้เสร็จก่อน');}
+  if(hi.length){up(1);why.push('ยังมีหนี้ '+esc(hi[0].name)+' ดอก '+fmt2(hi[0].rate)+'% · เอาเงินก้อนนี้ไปโปะ ประหยัดดอกเบี้ยได้ ≈ '+fmt(price*hi[0].rate/100)+' ต่อปี');}
+  const sp=spentPersonal(),bud=+S.budget.personal||0;
+  if(sp+price>bud){up(1);why.push('งบใช้ส่วนตัวเดือนนี้ '+fmt(bud)+' ใช้ไปแล้ว '+fmt(sp)+' · ถ้าซื้อจะเกินงบ '+fmt(sp+price-bud));}
+  if(price>=2000)tip.push('กฎ 48 ชั่วโมง: รอ 2 วัน ถ้ายังอยากได้และจำเป็นจริงค่อยซื้อ');
+  const mo=Math.ceil(price/Math.max(1,bud));tip.push('ถ้าเก็บจากงบใช้ส่วนตัวเดือนละ '+fmt(bud)+' จะครบใน ≈ '+mo+' เดือน โดยไม่กระทบแผนปลดหนี้');
+ }else{
+  if(lv===0)tip.push('ของจำเป็น ใช้เงินสดได้ · เลือกตัวที่คุ้มค่า ไม่ต้องแพงที่สุด (ความพอเพียง)');
+  if(after<tgt)tip.push('หลังซื้อ ออมเติมเงินสำรองต่อเดือนละ '+fmt(S.budget.save)+' จนถึงเป้า');
+ }
+ if(lv===0)why.unshift('เงินสดพอ และหลังซื้อเงินสำรองยังเหลือ '+fmt(after)+(after>=tgt?' (ถึงเป้าแล้ว)':''));
+ const H=[['✅','ซื้อได้','v0'],['🟡','รอก่อน / เก็บเงินก่อน','v1'],['⛔','ยังไม่ควรซื้อตอนนี้','v2']][lv];
+ return {lv,H,why,tip,after};
+}
+function adviseCash(amt,c){
+ let rem=+amt||0;const out=[];const add=(icn,t,v,s)=>{if(v>0.5){out.push({icn,t,v,s});rem-=v;}};
+ const min=+S.reserve.min||0;
+ if(c.prepay<0)add('shield','อุดเงินขาดเดือนนี้',Math.min(rem,-c.prepay),'ตำรา: ห้ามกู้มาจ่ายค่างวด');
+ if(c.reserve<min)add('piggy','เติมเงินสำรองให้ถึงเส้นต่ำสุด',Math.min(rem,min-c.reserve),'ต่ำสุด '+fmt(min));
+ if(S.loan.status!=='received'&&c.short>0.5)add('bank','กันไว้ปิดส่วนที่เงินกู้ไม่พอ',Math.min(rem,c.short),'ใช้ตอนได้เงินกู้');
+ hiDebts(c).forEach(h=>{if(rem>0)add('card','โปะ '+h.name+' (ดอก '+fmt2(h.rate)+'%)',Math.min(rem,h.b),'ตำรา: เงินก้อนปิดทีละก้อน ดอกสูงก่อน');});
+ if(rem>0&&c.reserve<c.target){const v=Math.min(rem/2,c.target-c.reserve);add('piggy','ออมเข้าเงินสำรองจนถึงเป้า (ครึ่งหนึ่ง)',v,'เป้า '+fmt(c.target));}
+ if(rem>0)add('coin','โปะเงินกู้สหกรณ์',rem,'ดอกเบี้ยคิดรายวัน โปะแล้วลดทันที');
+ return out;
+}
+function vAdvisor(c){
+ const b=AUI.buy||{name:'',price:'',cash:Math.round(c.reserve),kind:'want',method:'cash'};
+ const r=AUI.buy?adviseBuy(b,c):null;
+ const cashAmt=AUI.cash==null?'':AUI.cash;const w=AUI.cash?adviseCash(AUI.cash,c):null;
+ const wish=S.wish||[];
+ return `<div class="grid">
+ <div class="card"><div class="eyebrow">${ic('chat',16)} ผู้ช่วยตามตำรา</div><h2>อยาก<span class="gt">ซื้อ</span> ซื้อได้มั้ย?</h2>
+  <div class="fld"><label>ซื้ออะไร</label><input type="text" id="bName" value="${esc(b.name)}" placeholder="เช่น โทรศัพท์"></div>
+  <div class="fld"><label>ราคา (บาท)</label><input type="number" id="bPrice" step="any" inputmode="decimal" value="${esc(b.price)}"></div>
+  <div class="fld"><label>เงินสดที่มีตอนนี้<small>ค่าเริ่มต้น = เงินสำรอง ${fmt(c.reserve)}</small></label><input type="number" id="bCash" step="any" inputmode="decimal" value="${esc(b.cash)}"></div>
+  <div class="fld"><label>เป็นของ</label><select id="bKind"><option value="need" ${b.kind==='need'?'selected':''}>จำเป็น (ต้องใช้)</option><option value="want" ${b.kind==='want'?'selected':''}>อยากได้</option></select></div>
+  <div class="fld"><label>จะจ่ายด้วย</label><select id="bMethod"><option value="cash" ${b.method==='cash'?'selected':''}>เงินสด</option><option value="inst" ${b.method==='inst'?'selected':''}>ผ่อน / ผ่อน 0%</option><option value="card" ${b.method==='card'?'selected':''}>บัตรเครดิต</option><option value="loan" ${b.method==='loan'?'selected':''}>กู้ / สินเชื่อ</option></select></div>
+  <button class="btn grad" data-act="askBuy" style="margin-top:10px">ปรึกษาเลย ✨</button>
+  ${r?`<div class="verdict ${r.H[2]}"><div class="vi">${r.H[0]}</div><div><h3>${r.H[1]}</h3><div class="mute" style="font-size:13px">${esc(b.name||'รายการนี้')} · ${fmt(b.price)} บาท</div><ul>${r.why.map(x=>`<li>${x}</li>`).join('')}</ul>${r.tip.length?`<div class="note" style="background:#fff9">${r.tip.map(x=>'💡 '+x).join('<br>')}</div>`:''}
+   ${r.lv>0&&b.kind==='want'?`<button class="btn sm pri" data-act="wishAdd" style="margin-top:10px">+ ตั้งเป็นเป้าหมายเก็บเงิน</button>`:''}</div></div>`:''}
+ </div>
+ <div class="card"><div class="eyebrow">${ic('coin',16)} เงินก้อน / โบนัส</div><h2>มีเงิน<span class="gt">ก้อนนี้</span> ใช้ยังไงดี?</h2>
+  <div class="fld"><label>จำนวนเงิน (บาท)<small>เช่น โบนัส เงินคืนภาษี รายได้เสริม</small></label><input type="number" id="wAmt" step="any" inputmode="decimal" value="${esc(cashAmt)}"></div>
+  <button class="btn pri" data-act="askCash" style="margin-top:10px">แนะนำการแบ่งเงิน</button>
+  ${w?`<div class="water">${w.map((x,i)=>`<div class="w"><div class="n">${IC[x.icn]}</div><div><div>${i+1}. ${esc(x.t)}</div><div class="mute" style="font-size:12.5px">${esc(x.s)}</div></div><b>${fmt(x.v)}</b></div>`).join('')}</div>
+   <div class="note">ลำดับตามตำรา: อุดเงินขาด → เงินสำรองขั้นต่ำ → ปิดหนี้ดอกสูงทีละก้อน → ออม → โปะหนี้ที่เหลือ</div>`:''}
+ </div>
+ <div class="card full"><h2><span class="ic2">${IC.bag}</span>เป้าหมายเก็บเงินซื้อของ <span class="badge">${wish.length}</span></h2>
+  ${wish.map(x=>{const p=x.price?Math.min(100,(+x.saved||0)/x.price*100):0;return `<div class="wish"><div><b class="disp">${esc(x.name)}</b> <span class="mute">${fmt(x.saved)} / ${fmt(x.price)}</span><div class="bar" style="margin-top:5px"><i style="width:${p}%"></i></div></div>
+   <div class="row"><input type="number" step="any" id="ws_${x.id}" placeholder="เก็บเพิ่ม" style="width:100px"><button class="btn sm pri" data-act="wishSave" data-id="${x.id}">เก็บ</button><button class="btn sm danger" data-act="wishDel" data-id="${x.id}">ลบ</button></div></div>`;}).join('')||'<div class="mute">ยังไม่มีเป้าหมาย · ถ้าผู้ช่วยแนะนำให้รอ กด "ตั้งเป็นเป้าหมายเก็บเงิน" ได้</div>'}
+  <div class="note">ผู้ช่วยนี้ใช้กฎจากตำราและตัวเลขในหน้านี้ ทำงานในเครื่องโดยไม่ส่งข้อมูลออก · เรื่องที่ซับซ้อนหรืออยากได้ความเห็นละเอียด ถาม Claude ในแชตได้เสมอ</div>
+ </div></div>`;
+}
+
+/* ===== แผนโป๊ะหนี้: สหกรณ์ · รถ · บ้าน · หนี้อื่น ===== */
+function pvAnn(r,n,p){return r?p*(1-Math.pow(1+r,-n))/r:p*n;}
+function irrAnn(n,p,Q){if(!(Q>0)||!(n>0)||!(p>0)||Q>=p*n)return 0;let lo=0,hi=0.1;for(let k=0;k<80;k++){const m=(lo+hi)/2;if(pvAnn(m,n,p)>Q)lo=m;else hi=m;}return (lo+hi)/2*1200;}
+function carEff(){const P=S.plan,f=(+P.carFlat||0)/100,n=+P.carTerm||1;return f*2*n/(n+1)*100;}
+function carCloseRate(){const P=S.plan;return irrAnn(+S.car.left||0,+S.budget.car||0,+P.carQuote||0);}
+function houseEff(){const P=S.plan,r=+P.houseRate||0;if(!P.houseTax)return r;const ann=(+P.houseBal||0)*r/100;const part=ann>0?Math.min(1,100000/ann):1;return r*(1-(+P.taxRate||0)/100*part);}
+function coopBalNow(){const P=S.plan,amt=+S.loan.amount||0,base=P.coopBase!=null?+P.coopBase:amt,bt=P.coopBase!=null?(+P.coopBaseTs||0):-1;return Math.max(0,base-S.log.filter(l=>l.type==='prepay'&&(+l.ts||0)>bt).reduce((a,l)=>a+(+l.amount||0),0));}
+function extrasOpen(){return (S.plan.extra||[]).filter(x=>(+x.bal||0)>0.5);}
+function rankTargets(){
+ const P=S.plan,t=[{k:'coop',n:'เงินกู้สหกรณ์',r:+S.loan.rate||0},{k:'house',n:'บ้าน สินเชื่อบ้าน',r:houseEff()}];
+ const cr=carCloseRate();if(cr>0)t.push({k:'car',n:'ปิดรถทั้งก้อน',r:cr});
+ extrasOpen().forEach(x=>t.push({k:'x:'+x.id,n:x.name,r:+x.rate||0}));
+ const first=P.mode==='coop'?'coop':P.mode==='house'?'house':null;
+ return t.sort((a,b)=>first?(a.k===first?-1:b.k===first?1:b.r-a.r):b.r-a.r);
+}
+function sim3(c,prepayOn){
+ const P=S.plan,L=S.loan,B=S.budget,start=Math.max(ymOf(L.start),ymOf(today().slice(0,7)));
+ const rc=(+L.rate||0)/1200,rh=(+P.houseRate||0)/1200,hp=+S.income.house||0;
+ let coop=Math.max(0,c.amt-c.coopPre),house=+P.houseBal||0,carLeft=+S.car.left||0,carPay=+B.car||0,mom=c.momRem;
+ const cRate=carCloseRate()/1200;
+ const outs=c.remOut.map(x=>({k:'o:'+x.d.id,n:x.d.name,b:x.r,r:(+x.d.rate||0)/1200,p:x.pay})).sort((a,b)=>b.r-a.r);
+ const xs=extrasOpen().map(x=>({k:'x:'+x.id,n:x.name,b:+x.bal||0,r:(+x.rate||0)/1200,p:+x.pay||0}));
+ let res=c.reserve,carFund=0,intC=0,intH=0,intX=0,raise=0,m=0;
+ const order=rankTargets();
+ const ev=[],snap=[],phases=[];let ends={};
+ const mark=(k,t)=>{if(!ends[k]){ends[k]=start+m;ev.push({ym:start+m,t});}};
+ // pool = เงินหลังค่างวดที่หักจากเงินเดือน และค่าใช้จ่ายประจำ (ยังไม่หักหนี้อื่นที่เพิ่ม)
+ const pool0=c.netAfter-(+B.living||0)-(+B.personal||0)-fixedBills()-(+B.other||0);
+ const coopPayFixed=c.pay1,principalMode=L.method!=='level';
+ const allDone=()=>coop<=0.5&&house<=0.5&&carLeft===0&&mom<=0.5&&outs.every(o=>o.b<=0.5)&&xs.every(o=>o.b<=0.5);
+ for(m=0;m<720;m++){
+  const ym=start+m;
+  if(m>0&&ym%12===9)raise+=(+P.raise||0);
+  let pool=pool0+raise*(+P.raiseShare||0)/100;
+  if(coop>0.5){const i=coop*rc;intC+=i;const due=principalMode?(c.amt/(+L.months||1)+i):coopPayFixed;const pay=Math.min(due,coop+i);coop=coop+i-pay;pool+=coopPayFixed-pay;}else{pool+=coopPayFixed;mark('coop','🎉 ปิดเงินกู้สหกรณ์หมด');}
+  if(house>0.5){const i=house*rh;intH+=i;const pay=Math.min(hp,house+i);house=house+i-pay;pool+=hp-pay;}else{pool+=hp;mark('house','🏡 ปิดบ้านหมด');}
+  if(carLeft>0){pool-=carPay;carLeft--;if(carLeft===0)mark('car','🚗 ผ่อนรถครบ (+'+fmt(carPay)+'/เดือน เอาไปโป๊ะ)');}
+  outs.forEach(o=>{if(o.b>0.5){const i=o.b*o.r;const pay=Math.min(o.p,o.b+i);o.b=o.b+i-pay;pool-=pay;if(o.b<=0.5)mark(o.k,'💳 ปิด '+esc(o.n));}});
+  xs.forEach(o=>{if(o.b>0.5){const i=o.b*o.r;intX+=i;const pay=Math.min(o.p,o.b+i);o.b=o.b+i-pay;pool-=pay;if(o.b<=0.5)mark(o.k,'✅ ปิด '+esc(o.n));}});
+  if(mom>0.5){const p=Math.min(+B.mom||0,mom);mom-=p;pool-=p;if(mom<=0.5)mark('mom','💛 คืนเงินแม่ครบ');}
+  const sv=mom>0.5?(+B.save||0):(+B.saveAfterMom||0);
+  if(res<c.target||!P.moveSave){const s=Math.min(sv,Math.max(0,pool));res+=s;pool-=s;if(res>=c.target)mark('res','🛟 เงินสำรองถึงเป้า '+fmt(c.target)+(P.moveSave?' (ย้ายเงินออมมาโป๊ะ)':''));}
+  let extra=Math.max(0,pool),tgt='';
+  if(prepayOn){
+   for(const o of outs){if(extra<=0)break;if(o.b>0.5){const x=Math.min(extra,o.b);o.b-=x;extra-=x;tgt=tgt||o.n;if(o.b<=0.5)mark(o.k,'💳 ปิด '+esc(o.n));}}
+   for(const t of order){if(extra<=0)break;
+    if(t.k==='coop'&&coop>0.5){const x=Math.min(extra,coop);coop-=x;extra-=x;tgt=tgt||'เงินกู้สหกรณ์';}
+    else if(t.k==='house'&&house>0.5){const x=Math.min(extra,house);house-=x;extra-=x;tgt=tgt||'บ้าน สินเชื่อบ้าน';}
+    else if(t.k==='car'&&carLeft>0){const q=pvAnn(cRate,carLeft,carPay);const x=Math.min(extra,q-carFund);carFund+=x;extra-=x;tgt=tgt||'เก็บเงินปิดรถ';if(carFund>=q-0.5){carFund-=q;carLeft=0;mark('car','🚗 ปิดรถทั้งก้อน (ยอดปิด ≈ '+fmt(q)+')');}}
+    else if(t.k.startsWith('x:')){const o=xs.find(z=>z.k===t.k);if(o&&o.b>0.5){const x=Math.min(extra,o.b);o.b-=x;extra-=x;tgt=tgt||o.n;if(o.b<=0.5)mark(o.k,'✅ ปิด '+esc(o.n));}}
+   }
+  }
+  res+=extra;
+  if(!tgt)tgt=prepayOn?'ออม/ลงทุน':'—';
+  const amt=Math.max(0,pool);
+  const last=phases[phases.length-1];
+  if(!last||last.tgt!==tgt||Math.abs(last.a0-amt)>1000)phases.push({from:ym,to:ym,tgt,amt,a0:amt});else{last.to=ym;last.amt=amt;}
+  const done=allDone();
+  if(m%12===0||done)snap.push({ym,coop,house,car:carLeft*carPay,outs:outs.reduce((a,o)=>a+Math.max(0,o.b),0)+xs.reduce((a,o)=>a+Math.max(0,o.b),0)});
+  if(done){mark('coop','🎉 ปิดเงินกู้สหกรณ์หมด');mark('house','🏡 ปิดบ้านหมด');mark('all','🌈 ปลอดหนี้ทั้งหมด');break;}
+ }
+ ev.sort((a,b)=>a.ym-b.ym);
+ return {start,ends,ev,snap,phases,intC,intH,intX,months:m,res,houseOk:hp>(+P.houseBal||0)*rh};
+}
+const PUI={open:null,add:false,edit:null};
+const XTYPES=['บัตรเครดิต','สินเชื่อส่วนบุคคล','ผ่อนสินค้า','กู้สหกรณ์เพิ่ม','ครอบครัว/คนรู้จัก','อื่น ๆ'];
+function pdebt(k,icn,name,bal,unit,meta,extraBtns){
+ const o=PUI.open||'',isB=o==='bal:'+k,isP=o==='pp:'+k;
+ const isCar=k==='car';
+ return `<div class="debt"><div class="top"><div class="ord" style="background:var(--chip)"><span style="width:24px;height:24px;display:grid">${IC[icn]}</span></div>
+  <div><div class="nm">${esc(name)}</div><div class="meta">${meta}</div></div>
+  <div class="amt"><b>${fmt(bal)}</b><div class="mute" style="font-size:12px">${unit}</div></div></div>
+  <div class="acts"><button class="btn sm ${isB?'pri':''}" data-act="pOpen" data-k="bal:${k}">✏️ ใส่ยอดคงเหลือ</button><button class="btn sm ${isP?'okb':''}" data-act="pOpen" data-k="pp:${k}">💰 บันทึกโป๊ะ</button>${extraBtns||''}</div>
+  ${isB?`<div class="inl"><div class="g2"><label>${isCar?'งวดที่เหลือ':'ยอดคงเหลือ (ตามใบแจ้งยอด)'}<input type="number" step="any" id="pv" value="${isCar?S.car.left:Math.round(bal)}"></label><label>ณ วันที่<input type="date" id="pd" value="${today()}"></label></div>
+   ${isCar?`<label>ค่างวด/เดือน<input type="number" step="any" id="pv2" value="${S.budget.car}"></label>`:''}<button class="btn pri" data-act="pBal" data-k="${k}">บันทึกยอดใหม่</button></div>`:''}
+  ${isP?`<div class="inl"><div class="g2"><label>ยอดโป๊ะ<input type="number" step="any" id="pv" placeholder="0"></label><label>วันที่<input type="date" id="pd" value="${today()}"></label></div>
+   ${isCar?`<label class="row" style="gap:6px"><input type="checkbox" id="pcl"> ปิดบัญชีรถแล้ว (จ่ายยอดปิดทั้งหมด)</label><div class="mute" style="font-size:12.5px">ถ้าไม่ปิดบัญชี ระบบจะหักงวดที่เหลือตามจำนวนงวด (ยอด ÷ ค่างวด) · เช่าซื้อโป๊ะบางส่วนส่วนใหญ่ดอกไม่ลด</div>`:''}
+   <button class="btn okb" data-act="pPP" data-k="${k}">บันทึกการโป๊ะ</button></div>`:''}
+ </div>`;
+}
+function vPayoff(c){
+ const P=S.plan,A=sim3(c,true),N=sim3(c,false),order=rankTargets();
+ const he=houseEff(),ce=carEff(),cr=carCloseRate(),hInt=(+P.houseBal||0)*(+P.houseRate||0)/1200;
+ const yrs=ym=>ym?fmtYM(ym):'เกิน 60 ปี';
+ const saved=(N.intC+N.intH+N.intX)-(A.intC+A.intH+A.intX);
+ const coopB=coopBalNow(),carB=(+S.car.left||0)*(+S.budget.car||0),houseB=+P.houseBal||0;
+ const xs=P.extra||[],xOpen=extrasOpen(),xSum=xOpen.reduce((a,x)=>a+(+x.bal||0),0);
+ const total=coopB+carB+houseB+xSum;
+ const rk=k=>{const i=order.findIndex(t=>t.k===k);return i<0?'':`<span class="badge b-pri">โป๊ะลำดับ ${i+1}</span>`;};
+ const hist=[...S.log.filter(l=>l.type==='prepay').map(l=>({id:l.id,src:'log',date:l.date,t:'💰 โป๊ะเงินกู้สหกรณ์',amount:l.amount})),...(P.hist||[]).map(h=>({id:h.id,src:'plan',date:h.date,t:h.t,amount:h.amount}))].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const maxB=Math.max(1,...A.snap.map(s=>s.coop+s.house+s.car+s.outs));
+ const bars=A.snap.filter((s,i)=>i<40).map((s,i,arr)=>{const W=100/arr.length,h=v=>v/maxB*150;let y=170;const seg=[['house','#8fb4ff'],['coop','#ff8fb8'],['car','#ffc46b'],['outs','#b9a7ff']].map(([k,col])=>{const hh=h(s[k]);y-=hh;return hh>0.2?`<rect x="${i*W+W*0.15}%" y="${y}" width="${W*0.7}%" height="${hh}" rx="3" fill="${col}"/>`:'';}).join('');return seg+(i%2===0||arr.length<12?`<text x="${i*W+W/2}%" y="186" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">${(Math.floor(s.ym/12)+543)%100}</text>`:'');}).join('');
+ const modeBtn=(k,t)=>`<button class="${P.mode===k?'on':''}" data-act="pmode" data-k="${k}">${t}</button>`;
+ const xe=PUI.edit&&xs.find(x=>x.id===PUI.edit);
+ const xForm=(x)=>`<div class="inl"><label>ชื่อหนี้<input type="text" id="xn" value="${esc(x?x.name:'')}" placeholder="เช่น ผ่อนมือถือ"></label>
+   <div class="g2"><label>ประเภท<select id="xt">${XTYPES.map(t=>`<option ${x&&x.type===t?'selected':''}>${t}</option>`).join('')}</select></label><label>ยอดคงเหลือ<input type="number" step="any" id="xb" value="${x?x.bal:''}"></label></div>
+   <div class="g2"><label>ดอกเบี้ย %/ปี<input type="number" step="any" id="xr" value="${x?x.rate:''}"></label><label>ค่างวด/เดือน<input type="number" step="any" id="xp" value="${x?x.pay:''}"></label></div>
+   <div class="row"><button class="btn pri" data-act="${x?'xSave':'xAdd'}" ${x?`data-id="${x.id}"`:''}>${x?'บันทึก':'+ เพิ่มหนี้'}</button><button class="btn" data-act="xCancel">ยกเลิก</button>${x?`<button class="btn danger" data-act="xDel" data-id="${x.id}" style="margin-left:auto">ลบหนี้นี้</button>`:''}</div></div>`;
+ return `<div class="grid">
+ <div class="card full"><div class="eyebrow">${ic('chart',16)} สหกรณ์ · รถ · บ้าน · หนี้อื่น</div>
+  <h2 style="font-size:22px;display:block">แผน<span class="gt">โป๊ะหนี้</span></h2>
+  <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+   ${kpi(ic('card')+'หนี้คงเหลือรวม',fmt(total),(xOpen.length?'รวมหนี้อื่น '+xOpen.length+' รายการ':'สหกรณ์ + รถ + บ้าน'))}
+   ${kpi(ic('bank')+'ปลอดหนี้สหกรณ์',yrs(A.ends.coop),'ไม่โป๊ะ: '+yrs(N.ends.coop),'ok')}
+   ${kpi(ic('car')+'รถหมด',yrs(A.ends.car),(A.ends.car&&N.ends.car&&A.ends.car<N.ends.car)?'ปิดทั้งก้อน (เร็วขึ้น)':'ผ่อนตามงวด')}
+   ${kpi(ic('wallet')+'บ้านหมด',yrs(A.ends.house),'ไม่โป๊ะ: '+yrs(N.ends.house),'ok')}
+   ${kpi(ic('heart')+'ปลอดหนี้ทั้งหมด',yrs(A.ends.all),'ถ้าโป๊ะตามแผน','ok')}
+   ${N.ends.house?kpi(ic('shield')+'ประหยัดดอกเบี้ย',fmt(saved),'เทียบกับไม่โป๊ะ','ok'):kpi(ic('shield')+'ประหยัดดอกเบี้ย','มหาศาล','ถ้าไม่โป๊ะ บ้านไม่มีวันหมด','warn')}
+  </div>
+  ${A.houseOk?'':`<div class="note b">⚠️ ค่างวดบ้าน ${fmt(S.income.house)} ไม่พอจ่ายดอกเบี้ยเดือนละ ≈ ${fmt(hInt)} (ที่ดอก ${fmt2(P.houseRate)}%) · ยอดบ้านจะไม่ลด ตรวจดอกเบี้ยจริงในใบแจ้งยอด สินเชื่อบ้าน</div>`}
+ </div>
+ <div class="card full"><h2><span class="ic2">${IC.card}</span>ยอดหนี้ที่เหลือ<span class="sp"></span><button class="btn sm grad" data-act="xNew">+ เพิ่มหนี้อื่น</button></h2>
+  ${PUI.add?xForm(null):''}
+  ${pdebt('coop','bank','เงินกู้สหกรณ์ (สามัญ)',coopB,'บาท',`ดอก ${fmt2(S.loan.rate)}% · งวด ${fmt(c.pay1)} · โป๊ะได้ทุกเมื่อ ${rk('coop')}`)}
+  ${pdebt('car','car','รถ (เช่าซื้อ)',carB,`${fmt(S.car.left)} งวด × ${fmt(S.budget.car)}`,`flat ${fmt2(P.carFlat)}% ≈ ดอกจริง ${fmt2(ce)}% · ${cr>0?rk('car'):'<span class="badge">ผ่อนตามงวด</span>'}`)}
+  ${pdebt('house','wallet','บ้าน สินเชื่อบ้าน',houseB,'บาท',`ดอก ${fmt2(P.houseRate)}%${P.houseTax?' (≈'+fmt2(he)+'% หลังลดหย่อนภาษี)':''} · งวด ${fmt(S.income.house)} ${rk('house')}`)}
+  ${xs.map(x=>xe&&xe.id===x.id?`<div class="debt">${xForm(x)}</div>`:pdebt('x:'+x.id,'coin',x.name,+x.bal||0,(+x.bal||0)>0.5?'บาท':'ปิดแล้ว ✅',`${esc(x.type||'หนี้อื่น')} · ดอก ${fmt2(x.rate)}% · งวด ${fmt(x.pay)} ${(+x.bal||0)>0.5?rk('x:'+x.id):''}`,`<button class="btn sm" data-act="xEdit" data-id="${x.id}">แก้ไข</button>`)).join('')}
+  ${xs.length?'':'<div class="mute" style="font-size:13.5px">หนี้ใหม่ที่เกิดขึ้นระหว่างนี้ (เช่น ผ่อนของ กู้ฉุกเฉิน) กด "+ เพิ่มหนี้อื่น" · ระบบจะหักค่างวดจากเงินโป๊ะ และจัดลำดับโป๊ะตามดอกเบี้ยให้</div>'}
+  <div class="note">ตำรา: โป๊ะหนี้ที่<b>ดอกเบี้ยจริงสูงสุด</b>ก่อน · หนี้ใหม่ดอกสูงจะถูกจัดไว้ลำดับแรก · ระหว่างปลดหนี้ ตำราให้<b>หยุดก่อหนี้ใหม่</b> ถ้าจำเป็นจริงให้เลือกดอกต่ำและผ่อนสั้น</div>
+ </div>
+ <div class="card full"><h2><span class="ic2">${IC.coin}</span>โป๊ะอะไร เดือนละเท่าไหร่</h2>
+  <table><tr><th>ช่วง</th><th>โป๊ะเข้า</th><th class="r">เงินโป๊ะ/เดือน</th></tr>
+  ${A.phases.slice(0,20).map(p=>`<tr><td>${fmtYM(p.from)}${p.to>p.from?' – '+fmtYM(p.to):''}<div class="mute" style="font-size:12px">${p.to-p.from+1} เดือน</div></td><td>${esc(p.tgt)}</td><td class="r"><b>${fmt(p.a0)}${Math.abs(p.amt-p.a0)>50?' → '+fmt(p.amt):''}</b></td></tr>`).join('')}
+  </table>
+  <div class="note">เงินโป๊ะ = เงินเข้าบัญชี − ค่าครองชีพ − ใช้ส่วนตัว − ค่างวดรถ − ค่างวดหนี้อื่น − คืนแม่ − ออม · หนี้ก้อนไหนหมด ค่างวดก้อนนั้นไหลมาโป๊ะก้อนถัดไป · เริ่มนับจาก ${fmtYM(A.start)}</div>
+ </div>
+ <div class="card"><h2><span class="ic2">${IC.calc}</span>ตั้งค่าแผน</h2>
+  <div class="seg" style="margin-bottom:8px">${modeBtn('auto','ตามตำรา (ดอกจริงสูงก่อน)')}${modeBtn('coop','สหกรณ์ก่อน')}${modeBtn('house','บ้านก่อน')}</div>
+  <div class="fld"><label>🏡 ดอกเบี้ยบ้านตอนนี้ (%)<small>ดูจากใบแจ้งยอด สินเชื่อบ้าน</small></label>${num('plan.houseRate',0.01)}</div>
+  <div class="fld"><label>🏡 ค่างวดบ้าน/เดือน</label>${num('income.house',1)}</div>
+  <div class="fld"><label>🧾 ลดหย่อนดอกเบี้ยบ้าน<small>อัตราภาษีขั้นสูงสุด (%)</small></label><div class="row" style="flex-wrap:nowrap"><input type="checkbox" data-path="plan.houseTax" ${P.houseTax?'checked':''}>${num('plan.taxRate',1)}</div></div>
+  <div class="fld"><label>🚗 ดอก flat รถ (%) / งวดทั้งสัญญา</label><div class="row" style="flex-wrap:nowrap">${num('plan.carFlat',0.01)}${num('plan.carTerm',1)}</div></div>
+  <div class="fld"><label>🚗 ยอดปิดบัญชีรถ (ใบแจ้งจากไฟแนนซ์)<small>${cr>0?'ปิดตอนนี้ประหยัด '+fmt(carB-P.carQuote)+' ≈ ดอก '+fmt2(cr)+'%/ปี':'ใส่ 0 = ผ่อนตามงวด'}</small></label>${num('plan.carQuote',1000)}</div>
+  <div class="fld"><label>📈 เงินเดือนขึ้นทุก ต.ค. (สุทธิ/เดือน)<small>ขึ้น ${fmt(S.plan.raiseGross||0)} ≈ สุทธิ ${fmt(S.plan.raise)} หลังภาษี+กองทุนฯ · ช่องขวา = % ที่เอาไปโป๊ะ</small></label><div class="row" style="flex-wrap:nowrap">${num('plan.raise',100)}${num('plan.raiseShare',10)}</div></div>
+  <div class="fld"><label>🛟 เงินสำรองถึงเป้าแล้ว ย้ายเงินออมมาโป๊ะ</label><input type="checkbox" data-path="plan.moveSave" ${P.moveSave?'checked':''}></div>
+ </div>
+ <div class="card"><h2><span class="ic2">${IC.chart}</span>ยอดหนี้รายปี</h2>
+  <svg width="100%" height="192" style="color:var(--ink)">${bars}</svg>
+  <div class="row" style="font-size:12.5px;gap:12px"><span style="color:#5b8cff">■ บ้าน</span><span style="color:#ff6fa6">■ สหกรณ์</span><span style="color:#f5b23d">■ รถ</span><span style="color:#9b87ff">■ หนี้อื่น</span></div>
+  <h3 style="font-size:15px;margin:14px 0 6px">หมุดหมาย</h3>
+  <div class="mile">${A.ev.map(e=>`<span class="mute">${fmtYM(e.ym)}</span><span>${e.t}</span>`).join('')}</div>
+  <div class="note w">💡 บ้าน: ครบ 3 ปีหรือหมดโปรโมชัน ขอลดดอกเบี้ย (retention) กับ สินเชื่อบ้าน หรือรีไฟแนนซ์ · ดอกลด 1% ≈ ประหยัด ${fmt(houseB*0.01)} บาท/ปี</div>
+ </div>
+ <div class="card full"><h2><span class="ic2">${IC.book}</span>ประวัติการโป๊ะและอัปเดตยอด <span class="badge">${hist.length}</span></h2>
+  ${hist.length?`<table><tr><th>วันที่</th><th>รายการ</th><th class="r">จำนวน</th><th></th></tr>${hist.map(h=>`<tr><td>${fmtDate(h.date)}</td><td>${esc(h.t)}</td><td class="r">${fmt(h.amount)}</td><td class="r"><button class="btn sm danger" data-act="pHistDel" data-id="${h.id}" data-k="${h.src}">ลบ</button></td></tr>`).join('')}</table><div class="mute" style="font-size:12.5px;margin-top:6px">ลบรายการ = ย้อนยอดกลับเป็นค่าก่อนบันทึก</div>`:'<div class="mute">ยังไม่มีประวัติ · กด "บันทึกโป๊ะ" หรือ "ใส่ยอดคงเหลือ" ที่หนี้แต่ละก้อน</div>'}
+ </div></div>`;
+}
+function pHist(o){S.plan.hist=S.plan.hist||[];S.plan.hist.push(Object.assign({id:uid(),ts:Date.now()},o));}
+function payoffAct(a,b){
+ const P=S.plan,k=b.dataset.k,id=b.dataset.id,v=+val('pv'),dt=val('pd')||today();
+ const xo=k&&k.startsWith('x:')?(P.extra||[]).find(x=>x.id===k.slice(2)):null;
+ switch(a){
+  case 'pOpen':PUI.open=PUI.open===k?null:k;return true;
+  case 'pBal':{if(!(v>=0)||val('pv')===''){toast('ใส่ยอด');return 'stop';}
+   if(k==='coop'){pHist({kind:'bal',debt:'coop',prev:{base:P.coopBase,ts:P.coopBaseTs},t:'✏️ ยอดคงเหลือสหกรณ์',amount:v,date:dt});P.coopBase=v;P.coopBaseTs=Date.now();}
+   else if(k==='car'){const p2=+val('pv2')||S.budget.car;pHist({kind:'bal',debt:'car',prev:{left:S.car.left,pay:S.budget.car},t:'✏️ งวดรถที่เหลือ '+v+' งวด × '+fmt(p2),amount:v*p2,date:dt});S.car.left=Math.round(v);S.budget.car=p2;}
+   else if(k==='house'){pHist({kind:'bal',debt:'house',prev:P.houseBal,t:'✏️ ยอดคงเหลือบ้าน',amount:v,date:dt});P.houseBal=v;}
+   else if(xo){pHist({kind:'bal',debt:k,prev:xo.bal,t:'✏️ ยอดคงเหลือ '+xo.name,amount:v,date:dt});xo.bal=v;}
+   PUI.open=null;toast('อัปเดตยอดแล้ว');return true;}
+  case 'pPP':{if(!(v>0)){toast('ใส่ยอดโป๊ะ');return 'stop';}
+   if(k==='coop'){S.log.push({id:uid(),type:'prepay',amount:v,date:dt,ts:Date.now(),note:'จากแผนโป๊ะหนี้'});}
+   else if(k==='car'){const cl=document.getElementById('pcl')&&document.getElementById('pcl').checked;const prev=S.car.left;S.car.left=cl?0:Math.max(0,prev-Math.round(v/(+S.budget.car||1)));pHist({kind:'pp',debt:'car',prev:{left:prev},t:cl?'🚗 ปิดบัญชีรถ':'💰 โป๊ะรถ (หัก '+(prev-S.car.left)+' งวด)',amount:v,date:dt});}
+   else if(k==='house'){const prev=P.houseBal;P.houseBal=Math.max(0,prev-v);pHist({kind:'pp',debt:'house',prev,t:'💰 โป๊ะบ้าน สินเชื่อบ้าน',amount:v,date:dt});}
+   else if(xo){const prev=xo.bal;xo.bal=Math.max(0,prev-v);pHist({kind:'pp',debt:k,prev,t:'💰 โป๊ะ '+xo.name,amount:v,date:dt});}
+   PUI.open=null;toast('บันทึกการโป๊ะแล้ว 🎉');return true;}
+  case 'pHistDel':{
+   if(k==='log'){S.log=S.log.filter(l=>l.id!==id);return true;}
+   const h=(P.hist||[]).find(x=>x.id===id);if(!h)return true;
+   if(h.debt==='coop'){P.coopBase=h.prev.base;P.coopBaseTs=h.prev.ts;}
+   else if(h.debt==='car'){S.car.left=h.prev.left;if(h.prev.pay)S.budget.car=h.prev.pay;}
+   else if(h.debt==='house')P.houseBal=h.prev;
+   else{const x=(P.extra||[]).find(z=>'x:'+z.id===h.debt);if(x)x.bal=h.prev;}
+   P.hist=P.hist.filter(x=>x.id!==id);toast('ย้อนยอดกลับแล้ว');return true;}
+  case 'xNew':PUI.add=!PUI.add;PUI.edit=null;return true;
+  case 'xCancel':PUI.add=false;PUI.edit=null;return true;
+  case 'xEdit':PUI.edit=id;PUI.add=false;return true;
+  case 'xAdd':case 'xSave':{const n=val('xn').trim();if(!n){toast('ใส่ชื่อหนี้');return 'stop';}
+   const o={name:n,type:val('xt'),bal:+val('xb')||0,rate:+val('xr')||0,pay:+val('xp')||0};
+   if(a==='xAdd'){P.extra=P.extra||[];P.extra.push(Object.assign({id:uid(),added:today()},o));PUI.add=false;toast('เพิ่มหนี้แล้ว · ระบบจัดลำดับโป๊ะให้ใหม่');}
+   else{const x=P.extra.find(z=>z.id===id);Object.assign(x,o);PUI.edit=null;}
+   return true;}
+  case 'xDel':if(confirm('ลบหนี้นี้ออกจากแผน?')){P.extra=(P.extra||[]).filter(x=>x.id!==id);P.hist=(P.hist||[]).filter(h=>h.debt!=='x:'+id);PUI.edit=null;}return true;
+ }
+ return false;
+}
+
+/* ===== เหตุการณ์ ===== */
+const val=id=>{const e=document.getElementById(id);return e?e.value:'';};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act,id=b.dataset.id,d=id&&debtById(id);
+ switch(a){
+  case 'tab':S.tab=b.dataset.k;window.scrollTo(0,0);break;
+  case 'theme':S.theme=S.theme==='dark'?'light':'dark';break;
+  case 'print':window.print();return;
+  case 'dOpen':DUI.open=!DUI.open;break;
+  case 'dMode':S.daily.mode=b.dataset.k;break;
+  case 'dQuick':{S.ledger=S.ledger||[];const cc=catOf('out',b.dataset.k);S.ledger.push({id:uid(),kind:'out',cat:b.dataset.k,amount:+b.dataset.id,date:today(),note:''});toast('จด '+cc[1]+' '+b.dataset.id+' บาท ✨');break;}
+  case 'pmode':S.plan.mode=b.dataset.k;break;
+  case 'pOpen':case 'pBal':case 'pPP':case 'pHistDel':case 'xNew':case 'xCancel':case 'xEdit':case 'xAdd':case 'xSave':case 'xDel':{const r=payoffAct(a,b);if(r==='stop')return;break;}
+  case 'lstatus':S.loan.status=b.dataset.k;break;
+  case 'close':UI.close=UI.close===id?null:id;UI.edit=UI.part=null;break;
+  case 'part':UI.part=UI.part===id?null:id;UI.edit=UI.close=null;break;
+  case 'edit':UI.edit=UI.edit===id?null:id;UI.close=UI.part=null;break;
+  case 'cancel':UI.edit=UI.close=UI.part=null;UI.add=false;break;
+  case 'closeOk':{const amt=+val('cAmt');d.status='closed';d.closed={date:val('cDate')||today(),amount:isFinite(amt)?amt:balOf(d),viaLoan:document.getElementById('cVia').checked,ticks:{}};UI.close=null;toast('ปิด '+d.name+' แล้ว 🎉');break;}
+  case 'partOk':{const amt=+val('pAmt');if(!(amt>0)){toast('ใส่จำนวนเงิน');return;}S.log.push({id:uid(),type:'pay',debtId:id,amount:amt,date:val('pDate')||today()});UI.part=null;if(balOf(d)<=0.5){d.status='closed';d.closed={date:val('pDate')||today(),amount:0,viaLoan:false,ticks:{}};toast('จ่ายครบ ปิด '+d.name+' แล้ว');}else toast('บันทึกแล้ว');break;}
+  case 'momPay':{const amt=+val('momAmt');if(!(amt>0)){toast('ใส่จำนวนเงิน');return;}S.log.push({id:uid(),type:'pay',debtId:id,amount:amt,date:val('momDate')||today()});if(balOf(d)<=0.5){d.status='closed';d.closed={date:val('momDate')||today(),amount:0,viaLoan:false,ticks:{zero:true}};toast('คืนแม่ครบแล้ว 💛');}else toast('บันทึกแล้ว');break;}
+  case 'editOk':Object.assign(d,{name:val('eName')||d.name,type:val('eType'),bal:+val('eBal')||0,rate:+val('eRate')||0,pay:+val('ePay')||0});UI.edit=null;break;
+  case 'del':if(!confirm('ลบ '+d.name+' ถาวร? (ถ้าปิดหนี้แล้ว ใช้ปุ่ม "ปิดแล้ว" แทน)'))return;S.debts=S.debts.filter(x=>x.id!==id);S.log=S.log.filter(l=>l.debtId!==id);UI.edit=null;break;
+  case 'reopen':d.status='open';d.closed=null;break;
+  case 'up':case 'down':{const i=S.debts.indexOf(d);const open=S.debts.filter(x=>x.status==='open');const j=open.indexOf(d)+(a==='up'?-1:1);if(j<0||j>=open.length)return;const k=S.debts.indexOf(open[j]);[S.debts[i],S.debts[k]]=[S.debts[k],S.debts[i]];break;}
+  case 'sort':{const o=S.debts.filter(x=>x.status==='open'),cl=S.debts.filter(x=>x.status!=='open');bookSort(o);S.debts=o.concat(cl);toast('เรียงตามตำราแล้ว');break;}
+  case 'add':UI.add=!UI.add;break;
+  case 'addOk':{const n=val('aName').trim();if(!n){toast('ใส่ชื่อหนี้');return;}S.debts.unshift(D(n,val('aType'),+val('aBal')||0,+val('aRate')||0,+val('aPay')||0));UI.add=false;break;}
+  case 'logAdd':{const amt=+val('lAmt');if(!(amt>0)){toast('ใส่จำนวนเงิน');return;}S.log.push({id:uid(),type:val('lType'),amount:amt,date:val('lDate')||today(),note:val('lNote')});toast('บันทึกแล้ว');break;}
+  case 'logDel':{const l=S.log.find(x=>x.id===id);if(l&&l.type==='pay'){const dd=debtById(l.debtId);S.log=S.log.filter(x=>x.id!==id);if(dd&&dd.status==='closed'&&!(+dd.closed.amount)&&balOf(dd)>0.5){dd.status='open';dd.closed=null;}}else S.log=S.log.filter(x=>x.id!==id);break;}
+  case 'lkind':LUI.kind=b.dataset.k;LUI.cat=CATS[LUI.kind][0][0];break;
+  case 'lcat':LUI.cat=b.dataset.k;break;
+  case 'txAdd':{const amt=+val('tAmt');if(!(amt>0)){toast('ใส่จำนวนเงิน');return;}S.ledger=S.ledger||[];const dt=val('tDate')||today();S.ledger.push({id:uid(),kind:LUI.kind,cat:LUI.cat,amount:amt,date:dt,note:val('tNote')});LUI.month=dt.slice(0,7);toast('บันทึกแล้ว ✨');break;}
+  case 'txDel':S.ledger=(S.ledger||[]).filter(t=>t.id!==id);break;
+  case 'askBuy':AUI.buy={name:val('bName'),price:+val('bPrice')||0,cash:+val('bCash')||0,kind:val('bKind'),method:val('bMethod')};if(!AUI.buy.price){toast('ใส่ราคา');AUI.buy=null;return;}render();return;
+  case 'askCash':{const v=+val('wAmt');if(!(v>0)){toast('ใส่จำนวนเงิน');return;}AUI.cash=v;render();return;}
+  case 'wishAdd':if(AUI.buy){S.wish=S.wish||[];S.wish.push({id:uid(),name:AUI.buy.name||'ของที่อยากได้',price:AUI.buy.price,saved:0});toast('ตั้งเป้าหมายแล้ว 🎯');}break;
+  case 'wishSave':{const x=(S.wish||[]).find(w=>w.id===id);const v=+val('ws_'+id);if(x&&v){x.saved=(+x.saved||0)+v;if(x.saved>=x.price)toast('ครบเป้าหมายแล้ว 🎉 ลองถามผู้ช่วยอีกครั้งก่อนซื้อ');}break;}
+  case 'wishDel':S.wish=(S.wish||[]).filter(w=>w.id!==id);break;
+  case 'stDismiss':STORE.dismiss=true;render();return;
+  case 'export':{S.lastExport=Date.now();save();const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const x=document.createElement('a');x.href=u;x.download='จัดการปิดหนี้-'+today()+'.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('ดาวน์โหลดไฟล์สำรองแล้ว');render();return;}
+  case 'import':document.getElementById('fileIn').click();return;
+  case 'reset':if(!confirm('ล้างข้อมูลทั้งหมดกลับค่าเริ่มต้น? (ควรสำรองข้อมูลก่อน)'))return;S=defaults();toast('ล้างข้อมูลแล้ว');break;
+ }
+ save();render();
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='lMonth'){LUI.month=t.value||today().slice(0,7);render();return;}
+ if(t.dataset.step){S.steps[t.dataset.step]=t.checked;save();render();return;}
+ const p=t.dataset.path;if(!p)return;
+ let v=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?0:+t.value):t.value;
+ if(/^debts\.\d+\.closed\.ticks\./.test(p)){const i=+p.split('.')[1];const dd=S.debts[i];dd.closed.ticks=dd.closed.ticks||{};}
+ setP(p,v);save();render();
+});
+document.getElementById('fileIn').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.v!==1||!Array.isArray(o.debts))throw 0;S=Object.assign(defaults(),o);save();render();toast('นำเข้าข้อมูลแล้ว');}catch(err){toast('ไฟล์ไม่ถูกต้อง');}};
+ r.readAsText(f);e.target.value='';
+});
+load();render();
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save();});
+</script>
+</body>
+</html>
