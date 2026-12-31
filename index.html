@@ -320,6 +320,18 @@ function renderInner(){
  const v={overview:vOverview,advisor:vAdvisor,ledger:vLedger,loan:vLoan,debts:vDebts,month:vMonth,payoff:vPayoff,reserve:vReserve,steps:vSteps}[S.tab]||vOverview;
  document.getElementById('app').innerHTML=storeBanner()+v(c)+storeFooter();
 }
+function backupName(){return 'paldnee-backup-'+today()+'.json';}
+async function doExport(){
+ const txt=JSON.stringify(S,null,1),name=backupName();
+ const done=()=>{S.lastExport=Date.now();save();render();};
+ try{
+  const f=new File([txt],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});done();toast('เลือก "บันทึกไปยังไฟล์" เพื่อเก็บไฟล์สำรอง');return;}
+ }catch(e){if(e&&e.name==='AbortError'){toast('ยกเลิกการสำรอง');return;}}
+ try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));const x=document.createElement('a');x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);done();toast('ดาวน์โหลดไฟล์สำรองแล้ว');}
+ catch(e){copyData();}
+}
+async function copyData(){const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);S.lastExport=Date.now();save();render();toast('คัดลอกข้อมูลแล้ว · วางเก็บในแอปโน้ตได้');}catch(e){toast('คัดลอกไม่ได้ ลองปุ่มสำรองข้อมูลแทน');}}
 function storeBanner(){
  const tip=`<ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px">
   <li><b>iPhone/iPad:</b> เปิดลิงก์นี้ใน Safari แล้วกดแชร์ → "เพิ่มไปยังหน้าจอโฮม" ข้อมูลจะเก็บถาวร</li>
@@ -331,7 +343,7 @@ function storeBanner(){
  if(n&&(days===null||days>=7))return `<div class="note w no-print" style="margin:0 0 14px">💾 ${days===null?'ยังไม่เคยสำรองข้อมูล':'สำรองข้อมูลล่าสุด '+days+' วันก่อน'} · ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น ถ้าล้างประวัติหรือเปลี่ยนเครื่องจะหาย <button class="btn sm pri" data-act="export" style="margin-left:6px">⬇ สำรองตอนนี้</button></div>`;
  return '';
 }
-function storeFooter(){const t=S.savedAt?new Date(S.savedAt):null;return `<div class="mute no-print" style="text-align:center;font-size:12.5px;margin:18px 0 6px">💾 ${t?'บันทึกในเครื่องล่าสุด '+fmtDate(dstr(t))+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'):'ยังไม่มีการบันทึก'} · รายรับรายจ่าย ${(S.ledger||[]).length} รายการ${S.lastExport?' · สำรองล่าสุด '+fmtDate(dstr(new Date(S.lastExport))):''}</div>`;}
+function storeFooter(){const t=S.savedAt?new Date(S.savedAt):null;return `<div class="card no-print" style="margin-top:16px"><h2><span class="ic2">${IC.shield}</span>สำรองข้อมูล</h2><div class="row"><button class="btn grad" data-act="export">💾 สำรองเป็นไฟล์</button><button class="btn" data-act="copyData">📋 คัดลอกเป็นข้อความ</button><button class="btn" data-act="import">⬆ นำเข้าไฟล์</button><button class="btn" data-act="pasteOpen">📝 วางข้อความ</button></div>${UI.paste?`<div class="inl"><label>วางข้อความสำรองที่คัดลอกไว้<textarea id="pasteBox" rows="4" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg)"></textarea></label><button class="btn pri" data-act="pasteImport">นำเข้าจากข้อความ</button></div>`:''}<div class="mute" style="font-size:12.5px;margin-top:8px">iPhone: กด "สำรองเป็นไฟล์" → เลือก <b>บันทึกไปยังไฟล์</b> → iCloud Drive · ทำสัปดาห์ละครั้ง</div></div><div class="mute no-print" style="text-align:center;font-size:12.5px;margin:18px 0 6px">💾 ${t?'บันทึกในเครื่องล่าสุด '+fmtDate(dstr(t))+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'):'ยังไม่มีการบันทึก'} · รายรับรายจ่าย ${(S.ledger||[]).length} รายการ${S.lastExport?' · สำรองล่าสุด '+fmtDate(dstr(new Date(S.lastExport))):''}</div>`;}
 function kpi(l,v,s,cls){return `<div class="kpi"><div class="l">${l}</div><div class="v ${cls||''}">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`;}
 const STATUS=[['plan','วางแผน'],['applied','ยื่นกู้แล้ว'],['approved','อนุมัติแล้ว'],['received','ได้เงินแล้ว']];
 function vOverview(c){
@@ -460,7 +472,7 @@ function debtCard(d,c,i){
  </div>`;
 }
 const TYPES=['บัตรเครดิต','วงเงินหมุนเวียน','สินเชื่อ','ครอบครัว','อื่น ๆ'];
-const UI={edit:null,close:null,part:null,add:false};
+const UI={edit:null,close:null,part:null,add:false,paste:false};
 function vDebts(c){
  const open=S.debts.filter(d=>d.status==='open'),closed=S.debts.filter(d=>d.status==='closed');
  const tot=open.reduce((a,d)=>a+balOf(d),0),totLoan=open.filter(d=>d.useLoan).reduce((a,d)=>a+balOf(d),0);
@@ -1019,7 +1031,10 @@ document.addEventListener('click',e=>{
   case 'wishSave':{const x=(S.wish||[]).find(w=>w.id===id);const v=+val('ws_'+id);if(x&&v){x.saved=(+x.saved||0)+v;if(x.saved>=x.price)toast('ครบเป้าหมายแล้ว 🎉 ลองถามผู้ช่วยอีกครั้งก่อนซื้อ');}break;}
   case 'wishDel':S.wish=(S.wish||[]).filter(w=>w.id!==id);break;
   case 'stDismiss':STORE.dismiss=true;render();return;
-  case 'export':{S.lastExport=Date.now();save();const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const x=document.createElement('a');x.href=u;x.download='จัดการปิดหนี้-'+today()+'.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('ดาวน์โหลดไฟล์สำรองแล้ว');render();return;}
+  case 'export':doExport();return;
+  case 'copyData':copyData();return;
+  case 'pasteOpen':UI.paste=!UI.paste;render();return;
+  case 'pasteImport':{try{const o=JSON.parse(val('pasteBox'));if(!o||o.v!==1||!Array.isArray(o.debts))throw 0;S=Object.assign(defaults(),o);S.plan=Object.assign(defaults().plan,o.plan||{});migrate();UI.paste=false;save();render();toast('นำเข้าข้อมูลแล้ว');}catch(e){toast('ข้อความไม่ใช่ข้อมูลสำรองที่ถูกต้อง');}return;}
   case 'import':document.getElementById('fileIn').click();return;
   case 'reset':if(!confirm('ล้างข้อมูลทั้งหมดกลับค่าเริ่มต้น? (ควรสำรองข้อมูลก่อน)'))return;S=defaults();toast('ล้างข้อมูลแล้ว');break;
  }
